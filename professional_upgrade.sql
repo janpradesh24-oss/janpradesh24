@@ -98,9 +98,15 @@ set search_path = public
 as $$
 begin
   if event_type = 'click' then
-    update public.site_ads set clicks = clicks + 1 where id = ad_id;
+    update public.site_ads set clicks = clicks + 1
+     where id = ad_id and is_active = true
+       and (starts_at is null or starts_at <= now())
+       and (ends_at is null or ends_at >= now());
   elsif event_type = 'impression' then
-    update public.site_ads set impressions = impressions + 1 where id = ad_id;
+    update public.site_ads set impressions = impressions + 1
+     where id = ad_id and is_active = true
+       and (starts_at is null or starts_at <= now())
+       and (ends_at is null or ends_at >= now());
   else
     raise exception 'Invalid ad event';
   end if;
