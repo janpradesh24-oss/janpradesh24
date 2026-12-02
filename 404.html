@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>खबर खोली जा रही है | जनप्रदेश 24 NEWS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f5f5;color:#222;font-family:Arial,sans-serif;text-align:center}.box{max-width:520px;background:#fff;padding:32px 24px;border-radius:14px;box-shadow:0 4px 24px #0001}h1{color:#c90018;font-size:25px}p{line-height:1.7}a{display:inline-block;margin-top:12px;padding:12px 20px;background:#c90018;color:#fff;text-decoration:none;border-radius:8px}
+</style>
+<script>
+(function(){
+  var path=window.location.pathname;
+  var match=path.match(/\/news\/([^/]+)\/?$/);
+  if(match){
+    var id=decodeURIComponent(match[1]);
+    if(id && /^[A-Za-z0-9_-]+$/.test(id)){
+      var target='/janpradesh24/article.html?id='+encodeURIComponent(id);
+      window.location.replace(target);
+    }
+  }
+})();
+</script>
+</head>
+<body>
+<main class="box">
+<h1>जनप्रदेश 24 NEWS</h1>
+<p>आपकी खबर खोली जा रही है। यदि पेज अपने आप नहीं खुलता, तो नीचे दिए बटन पर क्लिक करें।</p>
+<a id="openArticle" href="/janpradesh24/">खबर खोलें</a>
+<script>
+(function(){
+ var m=window.location.pathname.match(/\/news\/([^/]+)\/?$/);
+ if(m){
+   var id=decodeURIComponent(m[1]);
+   if(/^[A-Za-z0-9_-]+$/.test(id)) document.getElementById('openArticle').href='/janpradesh24/article.html?id='+encodeURIComponent(id);
+ }
+})();
+</script>
+</main>
+</body>
+</html>
