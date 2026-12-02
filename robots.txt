@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janpradesh24-oss.github.io/janpradesh24/sitemap.xml
