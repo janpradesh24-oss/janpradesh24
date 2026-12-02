@@ -13,7 +13,7 @@ function showStudio(user){
  if(user?.email?.toLowerCase()!==cfg.ADMIN_EMAIL.toLowerCase()){client.auth.signOut();authStatus("यह ईमेल Admin के लिए अधिकृत नहीं है।");return;}
  $("loginPanel").classList.add("hidden");$("studio").classList.remove("hidden");
  if(!quill){quill=new Quill("#editor",{theme:"snow",modules:{toolbar:[[{header:[1,2,3,false]}],["bold","italic","underline"],[{list:"ordered"},{list:"bullet"}],["blockquote","link"],["clean"]]}});quill.on("text-change",saveLocalDraft);}
- loadCategories();processScheduled();loadPosts();loadAds();loadTicker();restoreLocalDraft();
+ loadCategories();renderCategoryManager();processScheduled();loadPosts();loadAds();loadTicker();restoreLocalDraft();
 }
 async function checkSession(){const {data}=await client.auth.getSession();if(data.session)showStudio(data.session.user);}
 $("loginBtn").onclick=async()=>{authStatus("लॉगिन हो रहा है…");const {data,error}=await client.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error){authStatus(error.message);return;}showStudio(data.user);};
@@ -38,7 +38,7 @@ async function upload(file,type){
  return client.storage.from(cfg.STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 function localDraftData(){
- return {scheduledAt:$("scheduledAt").value,title:$("title").value,subtitle:$("subtitle").value,category:$("category").value,location:$("location").value,reporter:$("reporter").value,imageUrl:$("imageUrl").value,videoUrl:$("videoUrl").value,breaking:$("breaking").checked,publish:$("publish").checked,content:quill?.root.innerHTML||"",savedAt:new Date().toISOString()};
+ return {scheduledAt:$("scheduledAt").value,title:$("title").value,subtitle:$("subtitle").value,seoTitle:$("seoTitle").value,seoDescription:$("seoDescription").value,category:$("category").value,location:$("location").value,reporter:$("reporter").value,imageUrl:$("imageUrl").value,videoUrl:$("videoUrl").value,breaking:$("breaking").checked,publish:$("publish").checked,content:quill?.root.innerHTML||"",savedAt:new Date().toISOString()};
 }
 let draftTimer;
 function saveLocalDraft(){
@@ -53,7 +53,7 @@ function restoreLocalDraft(){
   const d=JSON.parse(raw);if(!d.title&&!d.content)return;
   const restore=confirm("आपकी पिछली अधूरी खबर इस डिवाइस पर मिली है। क्या उसे वापस खोलें?");
   if(!restore)return;
-  $("title").value=d.title||"";$("scheduledAt").value=d.scheduledAt||"";$("subtitle").value=d.subtitle||"";$("category").value=d.category||$("category").value;
+  $("title").value=d.title||"";$("scheduledAt").value=d.scheduledAt||"";$("subtitle").value=d.subtitle||"";$("seoTitle").value=d.seoTitle||"";$("seoDescription").value=d.seoDescription||"";$("category").value=d.category||$("category").value;
   $("location").value=d.location||"";$("reporter").value=d.reporter||"";$("imageUrl").value=d.imageUrl||"";$("videoUrl").value=d.videoUrl||"";
   $("breaking").checked=!!d.breaking;$("publish").checked=!!d.publish;quill.root.innerHTML=d.content||"";
   $("draftHint").textContent="पिछला स्थानीय ड्राफ्ट वापस आया";status("पिछला ड्राफ्ट वापस खोल दिया गया। सेव करने से पहले जाँच लें।");
@@ -84,7 +84,7 @@ $("newsForm").onsubmit=async e=>{
   if($("imageFile").files[0])image=await upload($("imageFile").files[0],"image");
   if($("videoFile").files[0])video=await upload($("videoFile").files[0],"video");
   const id=$("postId").value;
-  const scheduleValue=$("scheduledAt").value;const scheduleIso=scheduleValue?new Date(scheduleValue).toISOString():null;const payload={title,subtitle:$("subtitle").value.trim(),scheduled_at:scheduleIso,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,category_id:Number($("category").value)||null,image_url:image||null,video_url:video||null,is_breaking:$("breaking").checked,is_published:$("publish").checked&&!scheduleIso,reporter:$("reporter").value.trim()||null,location:$("location").value.trim()||null,updated_at:new Date().toISOString()};
+  const scheduleValue=$("scheduledAt").value;const scheduleIso=scheduleValue?new Date(scheduleValue).toISOString():null;const payload={title,subtitle:$("subtitle").value.trim(),seo_title:$("seoTitle").value.trim()||null,seo_description:$("seoDescription").value.trim()||null,scheduled_at:scheduleIso,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,category_id:Number($("category").value)||null,image_url:image||null,video_url:video||null,is_breaking:$("breaking").checked,is_published:$("publish").checked&&!scheduleIso,reporter:$("reporter").value.trim()||null,location:$("location").value.trim()||null,updated_at:new Date().toISOString()};
   let result;if(id){delete payload.slug;result=await client.from("news_posts").update(payload).eq("id",id);}else result=await client.from("news_posts").insert(payload);
   if(result.error)throw result.error;
   status(scheduleIso?"खबर शेड्यूल हो गई। तय समय पर Admin खुलने पर प्रकाशित होगी।":($("publish").checked?"खबर प्रकाशित हो गई। वेबसाइट Refresh करके देखें।":"खबर Draft में सेव हो गई।"));
@@ -126,7 +126,7 @@ async function editPost(id){
  const {data,error}=await client.from("news_posts").select("*").eq("id",id).single();
  if(error){status(error.message);return;}
  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
- $("postId").value=data.id;$("title").value=data.title;$("scheduledAt").value=data.scheduled_at?new Date(data.scheduled_at).toISOString().slice(0,16):"";$("subtitle").value=data.subtitle||"";$("category").value=data.category_id||"";
+ $("postId").value=data.id;$("title").value=data.title;$("scheduledAt").value=data.scheduled_at?new Date(data.scheduled_at).toISOString().slice(0,16):"";$("subtitle").value=data.subtitle||"";$("seoTitle").value=data.seo_title||"";$("seoDescription").value=data.seo_description||"";$("category").value=data.category_id||"";
  $("location").value=data.location||"";$("reporter").value=data.reporter||"";$("imageUrl").value=data.image_url||"";$("videoUrl").value=data.video_url||"";
  $("breaking").checked=data.is_breaking;$("publish").checked=data.is_published;quill.root.innerHTML=data.content||"";
  $("draftHint").textContent="";status("खबर एडिट मोड में खुल गई। बदलाव करके सेव करें।");window.scrollTo({top:0,behavior:"smooth"});
