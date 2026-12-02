@@ -7,7 +7,8 @@ alter table public.news_posts
   add column if not exists scheduled_at timestamptz,
   add column if not exists view_count bigint not null default 0,
   add column if not exists seo_title text,
-  add column if not exists seo_description text;
+  add column if not exists seo_description text,
+  add column if not exists gallery_images text[] not null default '{}'::text[];
 
 create index if not exists news_posts_admin_status_idx
   on public.news_posts (is_published, deleted_at, scheduled_at, created_at desc);
