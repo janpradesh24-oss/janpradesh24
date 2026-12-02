@@ -1,0 +1,68 @@
+const fs = require("fs");
+const path = require("path");
+
+const BASE = "https://janpradesh24-oss.github.io/janpradesh24";
+const LOGO = BASE + "/assets/janpradesh24-logo.png";
+const config = fs.readFileSync("config.js", "utf8");
+const url = config.match(/SUPABASE_URL:\s*"([^"]+)"/)?.[1];
+const key = config.match(/SUPABASE_ANON_KEY:\s*"([^"]+)"/)?.[1];
+if (!url || !key) throw new Error("Supabase public configuration missing");
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[c]));
+const plain = value => String(value ?? "").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ").trim();
+
+async function main() {
+  const endpoint = url.replace(/\/$/, "") +
+    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,created_at,updated_at,location,reporter,is_published&is_published=eq.true&order=created_at.desc&limit=2000";
+  const response = await fetch(endpoint, { headers: { apikey: key, Authorization: "Bearer " + key } });
+  if (!response.ok) throw new Error("Supabase fetch failed: " + response.status + " " + await response.text());
+  const posts = await response.json();
+  const urls = [
+    ["", "hourly", "1.0"],
+    ["/about.html", "monthly", "0.5"],
+    ["/contact.html", "yearly", "0.4"],
+    ["/team.html", "monthly", "0.4"],
+    ["/privacy.html", "yearly", "0.2"],
+    ["/disclaimer.html", "yearly", "0.2"]
+  ];
+  for (const post of posts) {
+    if (!post.id || !post.title) continue;
+    const dir = path.join("news", String(post.id));
+    fs.mkdirSync(dir, { recursive: true });
+    const pageUrl = BASE + "/news/" + encodeURIComponent(post.id) + "/";
+    const redirectUrl = "../../article.html?id=" + encodeURIComponent(post.id);
+    const title = plain(post.title) + " | जनप्रदेश 24 NEWS";
+    const description = plain(post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
+    const image = post.image_url || LOGO;
+    const date = post.created_at || new Date().toISOString();
+    const html = `<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(pageUrl)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="जनप्रदेश 24 NEWS">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(post.title)}">
+<meta property="og:url" content="${esc(pageUrl)}"><meta property="article:published_time" content="${esc(date)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
+<meta http-equiv="refresh" content="0;url=${esc(redirectUrl)}">
+<script>location.replace(${JSON.stringify(redirectUrl)});</script>
+</head><body><h1>${esc(post.title)}</h1><p>${esc(description)}</p><p><a href="${esc(redirectUrl)}">पूरी खबर पढ़ें — जनप्रदेश 24 NEWS</a></p></body></html>`;
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+    urls.push(["/news/" + encodeURIComponent(post.id) + "/", "weekly", "0.8", post.updated_at || post.created_at]);
+  }
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map(([p, freq, priority, lastmod]) => '  <url><loc>' + esc(BASE + p) + '</loc>' +
+      (lastmod ? '<lastmod>' + esc(new Date(lastmod).toISOString().slice(0,10)) + '</lastmod>' : '') +
+      '<changefreq>' + freq + '</changefreq><priority>' + priority + '</priority></url>').join("\n") +
+    '\n</urlset>\n';
+  fs.writeFileSync("sitemap.xml", xml);
+  console.log("Generated " + posts.length + " published-news preview pages and sitemap entries.");
+}
+main().catch(error => { console.error(error); process.exit(1); });
