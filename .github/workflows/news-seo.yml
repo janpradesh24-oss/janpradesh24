@@ -3,7 +3,7 @@ name: Build news previews and sitemap
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/5 * * * *"
   push:
     branches: [main, master]
     paths:
