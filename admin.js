@@ -29,7 +29,7 @@ async function loadCategories(){
 }
 function renderCategoryManager(){
  const list=$("categoryList");if(!list)return;
- list.innerHTML=categoryRows.length?categoryRows.map(c=>`<div class="newsitem"><div class="newsiteminfo"><strong>${esc(c.name)}</strong></div><div class="actions"><button class="btn light" type="button" data-category-edit="${c.id}">नाम बदलें</button></div></div>`).join(""):'<p class="muted">अभी कोई श्रेणी नहीं है।</p>';
+ list.innerHTML=categoryRows.length?categoryRows.map(c=>`<div class="newsitem"><div class="newsiteminfo"><strong>${esc(c.name)}</strong></div><div class="actions"><button class="btn light" type="button" data-category-edit="${c.id}">नाम बदलें</button><button class="btn danger" type="button" data-category-delete="${c.id}">हटाएँ</button></div></div>`).join(""):'<p class="muted">अभी कोई श्रेणी नहीं है।</p>';
 }
 const categoryStatus=s=>{$("categoryStatus").textContent=s;};
 $("categoryCancelBtn").onclick=()=>{$("categoryName").value="";categoryStatus("");};
@@ -42,6 +42,17 @@ $("categoryAddBtn").onclick=async()=>{
  $("categoryName").value="";categoryStatus("नई श्रेणी जोड़ दी गई।");await loadCategories();
 };
 $("categoryList").addEventListener("click",async e=>{
+ const del=e.target.closest("[data-category-delete]");
+ if(del){
+  const row=categoryRows.find(c=>String(c.id)===del.dataset.categoryDelete);if(!row)return;
+  const {count,error:countError}=await client.from("news_posts").select("id",{count:"exact",head:true}).eq("category_id",row.id);
+  if(countError){categoryStatus("इस श्रेणी की खबरों की जाँच नहीं हो सकी: "+countError.message);return;}
+  const n=count||0;
+  if(!confirm(`“${row.name}” श्रेणी हटाएँ? इससे जुड़ी ${n} खबरें डिलीट नहीं होंगी; उनकी श्रेणी खाली हो जाएगी।`))return;
+  const {error}=await client.from("news_categories").delete().eq("id",row.id);
+  if(error){categoryStatus("श्रेणी नहीं हटाई गई: "+error.message);return;}
+  categoryStatus("श्रेणी हटा दी गई। खबरें सुरक्षित हैं; उनका category चयन खाली किया गया है।");await loadCategories();await loadPosts();return;
+ }
  const btn=e.target.closest("[data-category-edit]");if(!btn)return;
  const row=categoryRows.find(c=>String(c.id)===btn.dataset.categoryEdit);if(!row)return;
  const next=prompt("श्रेणी का नया नाम लिखें:",row.name);if(next===null)return;
