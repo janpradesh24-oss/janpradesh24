@@ -38,7 +38,7 @@ async function upload(file,type){
  return client.storage.from(cfg.STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 function localDraftData(){
- return {title:$("title").value,subtitle:$("subtitle").value,category:$("category").value,location:$("location").value,reporter:$("reporter").value,imageUrl:$("imageUrl").value,videoUrl:$("videoUrl").value,breaking:$("breaking").checked,publish:$("publish").checked,content:quill?.root.innerHTML||"",savedAt:new Date().toISOString()};
+ return {scheduledAt:$("scheduledAt").value,title:$("title").value,subtitle:$("subtitle").value,category:$("category").value,location:$("location").value,reporter:$("reporter").value,imageUrl:$("imageUrl").value,videoUrl:$("videoUrl").value,breaking:$("breaking").checked,publish:$("publish").checked,content:quill?.root.innerHTML||"",savedAt:new Date().toISOString()};
 }
 let draftTimer;
 function saveLocalDraft(){
@@ -95,7 +95,8 @@ $("newsForm").onsubmit=async e=>{
 
 async function processScheduled(){try{const {data,error}=await client.rpc("publish_due_news");if(error)console.warn("Scheduled publishing:",error.message);else if(data)status(data+" शेड्यूल खबरें प्रकाशित हुईं।");}catch(e){console.warn(e);}}
 function updateDashboard(){const active=allPosts.filter(p=>!p.deleted_at);$("dashTotal").textContent=allPosts.length;$("dashPublished").textContent=active.filter(p=>p.is_published).length;$("dashDrafts").textContent=active.filter(p=>!p.is_published&&!p.scheduled_at).length;$("dashViews").textContent=active.reduce((n,p)=>n+Number(p.view_count||0),0).toLocaleString("hi-IN");$("dashTrash").textContent=allPosts.filter(p=>p.deleted_at).length;}
-\nfunction renderPosts(){
+
+function renderPosts(){
  const list=$("postsList"),query=$("postSearch").value.trim().toLowerCase(),cat=$("postCategoryFilter").value,state=$("postStatusFilter").value;
  const shown=allPosts.filter(p=>{
   const text=[p.title,p.location,p.reporter,p.news_categories?.name].join(" ").toLowerCase();
@@ -116,6 +117,7 @@ $("postSearch").addEventListener("input",renderPosts);$("postCategoryFilter").ad
 $("postsList").addEventListener("click",async e=>{
  const edit=e.target.closest("[data-edit]"),toggle=e.target.closest("[data-toggle]"),del=e.target.closest("[data-del]"),restore=e.target.closest("[data-restore]");
  if(edit){await editPost(edit.dataset.edit);return;}
+ if(restore){if(!confirm("इस खबर को Trash से वापस लाएँ?"))return;const {error}=await client.from("news_posts").update({deleted_at:null,updated_at:new Date().toISOString()}).eq("id",restore.dataset.restore);if(error)alert(error.message);await loadPosts();return;}
  if(toggle){toggle.disabled=true;const {error}=await client.from("news_posts").update({is_published:toggle.dataset.pub!=="true",updated_at:new Date().toISOString()}).eq("id",toggle.dataset.toggle);if(error)alert(error.message);await loadPosts();return;}
  if(del){if(!confirm("खबर को Trash में भेजें? इसे बाद में Restore किया जा सकेगा।"))return;const {error}=await client.from("news_posts").update({deleted_at:new Date().toISOString(),is_published:false,scheduled_at:null,updated_at:new Date().toISOString()}).eq("id",del.dataset.del);if(error)alert(error.message);await loadPosts();}
 });
