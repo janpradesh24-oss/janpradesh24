@@ -1,0 +1,39 @@
+name: Build news previews and sitemap
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main, master]
+    paths:
+      - "scripts/build-news-seo.js"
+      - ".github/workflows/news-seo.yml"
+      - "config.js"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-seo-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Generate article preview pages and sitemap
+        run: node scripts/build-news-seo.js
+      - name: Commit generated SEO files
+        run: |
+          if [[ -n "$(git status --porcelain news sitemap.xml)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add news sitemap.xml
+            git commit -m "chore: refresh article previews and sitemap"
+            git push
+          else
+            echo "SEO pages and sitemap are already up to date."
+          fi
