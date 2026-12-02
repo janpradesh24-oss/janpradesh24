@@ -13,7 +13,7 @@ function showStudio(user){
  if(user?.email?.toLowerCase()!==cfg.ADMIN_EMAIL.toLowerCase()){client.auth.signOut();authStatus("यह ईमेल Admin के लिए अधिकृत नहीं है।");return;}
  $("loginPanel").classList.add("hidden");$("studio").classList.remove("hidden");
  if(!quill){quill=new Quill("#editor",{theme:"snow",modules:{toolbar:[[{header:[1,2,3,false]}],["bold","italic","underline"],[{list:"ordered"},{list:"bullet"}],["blockquote","link"],["clean"]]}});quill.on("text-change",saveLocalDraft);}
- loadCategories();renderCategoryManager();processScheduled();loadPosts();loadAds();loadTicker();restoreLocalDraft();
+ loadCategories();processScheduled();loadPosts();loadAds();loadTicker();restoreLocalDraft();
 }
 async function checkSession(){const {data}=await client.auth.getSession();if(data.session)showStudio(data.session.user);}
 $("loginBtn").onclick=async()=>{authStatus("लॉगिन हो रहा है…");const {data,error}=await client.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error){authStatus(error.message);return;}showStudio(data.user);};
@@ -25,7 +25,32 @@ async function loadCategories(){
  categoryRows=data||[];
  $("category").innerHTML=categoryRows.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
  $("postCategoryFilter").innerHTML='<option value="">सभी श्रेणियाँ</option>'+categoryRows.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+ renderCategoryManager();
 }
+function renderCategoryManager(){
+ const list=$("categoryList");if(!list)return;
+ list.innerHTML=categoryRows.length?categoryRows.map(c=>`<div class="newsitem"><div class="newsiteminfo"><strong>${esc(c.name)}</strong></div><div class="actions"><button class="btn light" type="button" data-category-edit="${c.id}">नाम बदलें</button></div></div>`).join(""):'<p class="muted">अभी कोई श्रेणी नहीं है।</p>';
+}
+const categoryStatus=s=>{$("categoryStatus").textContent=s;};
+$("categoryCancelBtn").onclick=()=>{$("categoryName").value="";categoryStatus("");};
+$("categoryAddBtn").onclick=async()=>{
+ const name=$("categoryName").value.trim();if(!name){categoryStatus("पहले श्रेणी का नाम लिखें।");return;}
+ const exists=categoryRows.some(c=>c.name.toLocaleLowerCase()===name.toLocaleLowerCase());
+ if(exists){categoryStatus("यह श्रेणी पहले से मौजूद है।");return;}
+ const {error}=await client.from("news_categories").insert({name});
+ if(error){categoryStatus("श्रेणी सेव नहीं हुई: "+error.message);return;}
+ $("categoryName").value="";categoryStatus("नई श्रेणी जोड़ दी गई।");await loadCategories();
+};
+$("categoryList").addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-category-edit]");if(!btn)return;
+ const row=categoryRows.find(c=>String(c.id)===btn.dataset.categoryEdit);if(!row)return;
+ const next=prompt("श्रेणी का नया नाम लिखें:",row.name);if(next===null)return;
+ const name=next.trim();if(!name||name===row.name)return;
+ if(categoryRows.some(c=>c.id!==row.id&&c.name.toLocaleLowerCase()===name.toLocaleLowerCase())){categoryStatus("इस नाम की श्रेणी पहले से है।");return;}
+ const {error}=await client.from("news_categories").update({name}).eq("id",row.id);
+ if(error){categoryStatus("नाम नहीं बदला: "+error.message);return;}
+ categoryStatus("श्रेणी का नाम बदल दिया गया। पुरानी खबरें सुरक्षित हैं।");await loadCategories();await loadPosts();
+});
 async function upload(file,type){
  if(!file)return "";
  const max=type==="image"?10*1024*1024:50*1024*1024;
@@ -145,7 +170,7 @@ $("adForm").onsubmit=async e=>{
   const payload={name:$("adName").value.trim(),placement:$("adPlacement").value,image_url:image,target_url:$("adTargetUrl").value.trim()||null,alt_text:$("adAlt").value.trim()||$("adName").value.trim(),is_active:$("adActive").checked,starts_at:$("adStart").value?new Date($("adStart").value).toISOString():null,ends_at:$("adEnd").value?new Date($("adEnd").value).toISOString():null,sort_order:Number($("adOrder").value)||0};
   const id=$("adId").value;const q=id?client.from("site_ads").update(payload).eq("id",id):client.from("site_ads").insert(payload);const {error}=await q;if(error)throw error;
   adStatus("विज्ञापन सेव हो गया। वेबसाइट पर देखने के लिए Refresh करें।");clearAdForm();await loadAds();
- }catch(err){adStatus("विज्ञापन सेव नहीं हुआ: "+(err.message||"त्रुटि")+" — यदि टेबल नहीं बनी तो ads_ticker_setup.sql चलाएँ।");}
+ }catch(err){adStatus("विज्ञापन सेव नहीं हुआ: "+(err.message||"त्रुटि")+" — यदि टेबल नहीं बनी तो professional_upgrade.sql चलाएँ।");}
  finally{btn.disabled=false;}
 };
 async function loadAds(){
