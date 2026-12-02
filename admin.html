@@ -2,6 +2,7 @@
 <div class="adminhead"><a class="adminbrand" href="index.html"><img src="assets/janpradesh24-logo.png" alt="जनप्रदेश 24 NEWS लोगो"><h1>जनप्रदेश 24 — Newsroom Admin</h1></a><a class="adminlink" href="index.html">वेबसाइट देखें</a></div>
 <div id="loginPanel" class="panel loginbox"><h1>Admin Login</h1><p class="muted">केवल अधिकृत एडमिन लॉगिन करें।</p><div class="field"><label>Email</label><input id="loginEmail" type="email" value="janpradesh24@gmail.com" autocomplete="username"></div><div class="field" style="margin-top:10px"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"></div><div class="actions"><button class="btn" id="loginBtn">Login</button></div><div id="loginStatus" class="status"></div></div>
 <div id="studio" class="hidden">
+<div class="panel"><h2 style="margin-top:0">न्यूज़रूम डैशबोर्ड</h2><div class="formgrid"><div class="field"><strong>कुल खबरें</strong><div id="dashTotal">—</div></div><div class="field"><strong>प्रकाशित</strong><div id="dashPublished">—</div></div><div class="field"><strong>ड्राफ्ट</strong><div id="dashDrafts">—</div></div><div class="field"><strong>कुल Views</strong><div id="dashViews">—</div></div><div class="field"><strong>Trash</strong><div id="dashTrash">—</div></div></div></div>
 <div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबर लिखें / संपादित करें</h2><button class="btn secondary" id="logoutBtn">Logout</button></div><div id="status" class="status"></div><div id="draftHint" class="draft-hint" aria-live="polite"></div>
 <form id="newsForm"><input type="hidden" id="postId"><div class="formgrid">
 <div class="field full"><label>खबर की हेडलाइन *</label><input id="title" required maxlength="220" placeholder="मुख्य खबर का शीर्षक"></div>
@@ -11,12 +12,12 @@
 <div class="field"><label>फोटो अपलोड (JPG/PNG/WEBP, अधिकतम 10MB)</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"><input id="imageUrl" placeholder="या फोटो का URL"></div>
 <div class="field full"><label>वीडियो अपलोड (MP4/WEBM/MOV, अधिकतम 50MB)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime"><input id="videoUrl" placeholder="या वीडियो URL"></div>
 <div class="field full"><label>पूरी खबर *</label><div id="editor" class="editor"></div></div>
-<div class="field full checkrow"><label><input id="breaking" type="checkbox"> Breaking News</label><label><input id="publish" type="checkbox"> अभी Publish करें</label></div></div>
+<div class="field"><label>प्रकाशन का समय (खाली = अभी/Draft)</label><input id="scheduledAt" type="datetime-local"></div><div class="field full checkrow"><label><input id="breaking" type="checkbox"> Breaking News</label><label><input id="publish" type="checkbox"> अभी Publish करें</label></div></div>
 <div class="actions"><button class="btn" type="submit" id="saveBtn">खबर सेव करें</button><button class="btn secondary" type="button" id="previewBtn">Preview</button><button class="btn light" type="button" id="newBtn">नई खबर</button></div></form></div>
 <div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबरें मैनेज करें</h2><button class="btn light" id="refreshBtn">Refresh</button></div><div class="adminfilters">
 <input id="postSearch" type="search" placeholder="खबर खोजें — हेडलाइन, स्थान या रिपोर्टर" aria-label="खबर खोजें">
 <select id="postCategoryFilter" aria-label="श्रेणी से फ़िल्टर"><option value="">सभी श्रेणियाँ</option></select>
-<select id="postStatusFilter" aria-label="प्रकाशन स्थिति"><option value="all">सभी खबरें</option><option value="published">Published</option><option value="draft">Draft</option><option value="breaking">Breaking</option></select>
+<select id="postStatusFilter" aria-label="प्रकाशन स्थिति"><option value="all">सभी खबरें</option><option value="published">Published</option><option value="draft">Draft</option><option value="breaking">Breaking</option><option value="scheduled">Scheduled</option><option value="trash">Trash</option></select>
 </div>
 <div id="postCount" class="muted" aria-live="polite"></div>
 <div id="postsList" class="newslist">खबरें लोड हो रही हैं…</div></div>
