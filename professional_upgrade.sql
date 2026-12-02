@@ -5,7 +5,9 @@ create extension if not exists pgcrypto;
 alter table public.news_posts
   add column if not exists deleted_at timestamptz,
   add column if not exists scheduled_at timestamptz,
-  add column if not exists view_count bigint not null default 0;
+  add column if not exists view_count bigint not null default 0,
+  add column if not exists seo_title text,
+  add column if not exists seo_description text;
 
 create index if not exists news_posts_admin_status_idx
   on public.news_posts (is_published, deleted_at, scheduled_at, created_at desc);
@@ -15,6 +17,13 @@ drop policy if exists "Admin read all news" on public.news_posts;
 create policy "Admin read all news" on public.news_posts
 for select to authenticated
 using ((auth.jwt() ->> 'email') = 'janpradesh24@gmail.com');
+
+-- Category manager permissions for the configured admin.
+drop policy if exists "Admin manage categories" on public.news_categories;
+create policy "Admin manage categories" on public.news_categories
+for all to authenticated
+using ((auth.jwt() ->> 'email') = 'janpradesh24@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'janpradesh24@gmail.com');
 
 -- Ads and ticker tables expected by the existing Admin and website code.
 create table if not exists public.site_ads (
