@@ -41,3 +41,6 @@
 .article-credit{margin-top:25px}
 .footlinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#bbb}
 @media(max-width:520px){.brand img{width:72px;height:52px}.searchbar{gap:6px}.searchbar button{padding:9px}.article-wrap{padding-top:16px}.article-content{font-size:16px}.ad-card img{max-height:130px}}
+
+/* Article photo gallery */
+.article-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}.article-gallery img{width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:10px;background:#f4f4f4}
