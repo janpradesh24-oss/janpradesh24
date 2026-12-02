@@ -1,8 +1,8 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Studio | जनप्रदेश 24 NEWS</title><link rel="stylesheet" href="style.css"><link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body class="adminbody"><div class="adminwrap">
-<div class="adminhead"><h1>जनप्रदेश 24 — Newsroom Admin</h1><a class="adminlink" href="index.html">वेबसाइट देखें</a></div>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Studio | जनप्रदेश 24 NEWS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin-panel.css"><link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body class="adminbody"><div class="adminwrap">
+<div class="adminhead"><a class="adminbrand" href="index.html"><img src="assets/janpradesh24-logo.png" alt="जनप्रदेश 24 NEWS लोगो"><h1>जनप्रदेश 24 — Newsroom Admin</h1></a><a class="adminlink" href="index.html">वेबसाइट देखें</a></div>
 <div id="loginPanel" class="panel loginbox"><h1>Admin Login</h1><p class="muted">केवल अधिकृत एडमिन लॉगिन करें।</p><div class="field"><label>Email</label><input id="loginEmail" type="email" value="janpradesh24@gmail.com" autocomplete="username"></div><div class="field" style="margin-top:10px"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"></div><div class="actions"><button class="btn" id="loginBtn">Login</button></div><div id="loginStatus" class="status"></div></div>
 <div id="studio" class="hidden">
-<div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबर लिखें / संपादित करें</h2><button class="btn secondary" id="logoutBtn">Logout</button></div><div id="status" class="status"></div>
+<div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबर लिखें / संपादित करें</h2><button class="btn secondary" id="logoutBtn">Logout</button></div><div id="status" class="status"></div><div id="draftHint" class="draft-hint" aria-live="polite"></div>
 <form id="newsForm"><input type="hidden" id="postId"><div class="formgrid">
 <div class="field full"><label>खबर की हेडलाइन *</label><input id="title" required maxlength="220" placeholder="मुख्य खबर का शीर्षक"></div>
 <div class="field full"><label>उपशीर्षक</label><input id="subtitle" maxlength="300" placeholder="खबर का छोटा सार"></div>
@@ -13,5 +13,27 @@
 <div class="field full"><label>पूरी खबर *</label><div id="editor" class="editor"></div></div>
 <div class="field full checkrow"><label><input id="breaking" type="checkbox"> Breaking News</label><label><input id="publish" type="checkbox"> अभी Publish करें</label></div></div>
 <div class="actions"><button class="btn" type="submit" id="saveBtn">खबर सेव करें</button><button class="btn secondary" type="button" id="previewBtn">Preview</button><button class="btn light" type="button" id="newBtn">नई खबर</button></div></form></div>
-<div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबरें मैनेज करें</h2><button class="btn light" id="refreshBtn">Refresh</button></div><div id="postsList" class="newslist">खबरें लोड हो रही हैं…</div></div></div></div>
+<div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">खबरें मैनेज करें</h2><button class="btn light" id="refreshBtn">Refresh</button></div><div class="adminfilters">
+<input id="postSearch" type="search" placeholder="खबर खोजें — हेडलाइन, स्थान या रिपोर्टर" aria-label="खबर खोजें">
+<select id="postCategoryFilter" aria-label="श्रेणी से फ़िल्टर"><option value="">सभी श्रेणियाँ</option></select>
+<select id="postStatusFilter" aria-label="प्रकाशन स्थिति"><option value="all">सभी खबरें</option><option value="published">Published</option><option value="draft">Draft</option><option value="breaking">Breaking</option></select>
+</div>
+<div id="postCount" class="muted" aria-live="polite"></div>
+<div id="postsList" class="newslist">खबरें लोड हो रही हैं…</div></div>
+<div class="panel" id="adsPanel"><div class="adminhead"><h2 style="margin:0;font-size:19px">विज्ञापन मैनेजमेंट</h2><button class="btn light" type="button" id="adsRefreshBtn">Refresh</button></div>
+<p class="muted">यहाँ बैनर विज्ञापन जोड़ें। सक्रिय विज्ञापन वेबसाइट के तय स्थानों पर दिखेंगे।</p><div id="adsStatus" class="status"></div>
+<form id="adForm"><input type="hidden" id="adId"><div class="formgrid">
+<div class="field"><label>विज्ञापन का नाम *</label><input id="adName" required maxlength="140" placeholder="उदाहरण: स्थानीय दुकान"></div>
+<div class="field"><label>विज्ञापन स्थान *</label><select id="adPlacement"><option value="top">वेबसाइट के ऊपर बैनर</option><option value="feed">खबरों के बीच</option><option value="article">खबर पढ़ते समय</option></select></div>
+<div class="field full"><label>बैनर फोटो (JPG/PNG/WEBP, 10MB तक)</label><input id="adImageFile" type="file" accept="image/jpeg,image/png,image/webp"><input id="adImageUrl" type="url" placeholder="या इमेज URL"></div>
+<div class="field"><label>क्लिक करने पर लिंक</label><input id="adTargetUrl" type="url" placeholder="https://example.com"></div>
+<div class="field"><label>Alt text / विवरण</label><input id="adAlt" maxlength="200" placeholder="विज्ञापन का संक्षिप्त विवरण"></div>
+<div class="field"><label>शुरू होने की तारीख (वैकल्पिक)</label><input id="adStart" type="datetime-local"></div>
+<div class="field"><label>समाप्ति की तारीख (वैकल्पिक)</label><input id="adEnd" type="datetime-local"></div>
+<div class="field"><label>क्रम (कम संख्या पहले)</label><input id="adOrder" type="number" value="0"></div>
+<div class="field full checkrow"><label><input id="adActive" type="checkbox" checked> विज्ञापन सक्रिय रखें</label></div>
+</div><div class="actions"><button class="btn" type="submit" id="adSaveBtn">विज्ञापन सेव करें</button><button class="btn light" type="button" id="adClearBtn">नया विज्ञापन</button></div></form>
+<div id="adsList" class="newslist" style="margin-top:16px">विज्ञापन लोड हो रहे हैं…</div></div>
+<div class="panel"><div class="adminhead"><h2 style="margin:0;font-size:19px">वेबसाइट हेडलाइन / टिकर</h2></div><p class="muted">यह संदेश वेबसाइट की ब्रेकिंग पट्टी में दिखेगा। खाली रखने पर नवीनतम Breaking खबर दिखाई जाएगी।</p><div class="field"><label>टिकर टेक्स्ट</label><input id="tickerSetting" maxlength="240" placeholder="जनप्रदेश 24 NEWS — प्रदेश से देश तक"></div><div class="actions"><button class="btn" id="tickerSaveBtn" type="button">हेडलाइन सेव करें</button><button class="btn light" id="tickerClearBtn" type="button">डिफॉल्ट हेडलाइन</button></div><div id="tickerStatus" class="status"></div></div>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script><script src="admin.js"></script></body></html>

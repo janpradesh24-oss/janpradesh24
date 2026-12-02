@@ -13,7 +13,7 @@ function showStudio(user){
  if(user?.email?.toLowerCase()!==cfg.ADMIN_EMAIL.toLowerCase()){client.auth.signOut();authStatus("यह ईमेल Admin के लिए अधिकृत नहीं है।");return;}
  $("loginPanel").classList.add("hidden");$("studio").classList.remove("hidden");
  if(!quill){quill=new Quill("#editor",{theme:"snow",modules:{toolbar:[[{header:[1,2,3,false]}],["bold","italic","underline"],[{list:"ordered"},{list:"bullet"}],["blockquote","link"],["clean"]]}});quill.on("text-change",saveLocalDraft);}
- loadCategories();loadPosts();restoreLocalDraft();
+ loadCategories();loadPosts();loadAds();loadTicker();restoreLocalDraft();
 }
 async function checkSession(){const {data}=await client.auth.getSession();if(data.session)showStudio(data.session.user);}
 $("loginBtn").onclick=async()=>{authStatus("लॉगिन हो रहा है…");const {data,error}=await client.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error){authStatus(error.message);return;}showStudio(data.user);};
@@ -125,5 +125,38 @@ async function editPost(id){
  $("breaking").checked=data.is_breaking;$("publish").checked=data.is_published;quill.root.innerHTML=data.content||"";
  $("draftHint").textContent="";status("खबर एडिट मोड में खुल गई। बदलाव करके सेव करें।");window.scrollTo({top:0,behavior:"smooth"});
 }
+
+// Advertisement management (requires the additive ads/ticker SQL migration).
+let adsCache=[];
+const adStatus=s=>{$("adsStatus").textContent=s;};
+function clearAdForm(){ $("adForm").reset();$("adId").value="";$("adImageUrl").value="";$("adOrder").value="0";$("adActive").checked=true;adStatus("नया विज्ञापन जोड़ने के लिए तैयार।");}
+$("adClearBtn").onclick=clearAdForm;$("adsRefreshBtn").onclick=loadAds;
+$("adForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("adSaveBtn");btn.disabled=true;adStatus("विज्ञापन सेव हो रहा है…");
+ try{
+  let image=$("adImageUrl").value.trim();const file=$("adImageFile").files[0];if(file)image=await upload(file,"image");
+  if(!image)throw Error("विज्ञापन की फोटो अपलोड करें या इमेज URL दें।");
+  const payload={name:$("adName").value.trim(),placement:$("adPlacement").value,image_url:image,target_url:$("adTargetUrl").value.trim()||null,alt_text:$("adAlt").value.trim()||$("adName").value.trim(),is_active:$("adActive").checked,starts_at:$("adStart").value?new Date($("adStart").value).toISOString():null,ends_at:$("adEnd").value?new Date($("adEnd").value).toISOString():null,sort_order:Number($("adOrder").value)||0};
+  const id=$("adId").value;const q=id?client.from("site_ads").update(payload).eq("id",id):client.from("site_ads").insert(payload);const {error}=await q;if(error)throw error;
+  adStatus("विज्ञापन सेव हो गया। वेबसाइट पर देखने के लिए Refresh करें।");clearAdForm();await loadAds();
+ }catch(err){adStatus("विज्ञापन सेव नहीं हुआ: "+(err.message||"त्रुटि")+" — यदि टेबल नहीं बनी तो ads_ticker_setup.sql चलाएँ।");}
+ finally{btn.disabled=false;}
+};
+async function loadAds(){
+ const list=$("adsList");if(!list)return;list.innerHTML="लोड हो रहा है…";
+ const {data,error}=await client.from("site_ads").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(100);
+ if(error){list.innerHTML=`<div class="notice">विज्ञापन टेबल उपलब्ध नहीं है। Supabase SQL Editor में ads_ticker_setup.sql चलाएँ।<br>${esc(error.message)}</div>`;return;}
+ adsCache=data||[];if(!adsCache.length){list.innerHTML='<p class="muted">अभी कोई विज्ञापन नहीं जोड़ा गया।</p>';return;}
+ const labels={top:"ऊपर बैनर",feed:"खबरों के बीच",article:"खबर पेज"};
+ list.innerHTML=adsCache.map(a=>`<div class="newsitem"><div class="newsiteminfo"><h3>${esc(a.name)}</h3><small>${labels[a.placement]||a.placement} · ${a.is_active?"सक्रिय":"बंद"} · क्रम ${a.sort_order||0}</small><div><img src="${esc(a.image_url)}" alt="" style="max-width:160px;max-height:70px;object-fit:contain;margin-top:8px"></div></div><div class="actions"><button class="btn light" data-ad-edit="${esc(a.id)}">Edit</button><button class="btn secondary" data-ad-toggle="${esc(a.id)}" data-active="${a.is_active}">${a.is_active?"बंद करें":"चालू करें"}</button><button class="btn danger" data-ad-delete="${esc(a.id)}">Delete</button></div></div>`).join("");
+ list.querySelectorAll("[data-ad-edit]").forEach(b=>b.onclick=()=>{const a=adsCache.find(x=>String(x.id)===b.dataset.adEdit);if(!a)return;$("adId").value=a.id;$("adName").value=a.name;$("adPlacement").value=a.placement;$("adImageUrl").value=a.image_url||"";$("adTargetUrl").value=a.target_url||"";$("adAlt").value=a.alt_text||"";$("adStart").value=a.starts_at?new Date(a.starts_at).toISOString().slice(0,16):"";$("adEnd").value=a.ends_at?new Date(a.ends_at).toISOString().slice(0,16):"";$("adOrder").value=a.sort_order||0;$("adActive").checked=!!a.is_active;adStatus("विज्ञापन एडिट मोड में है।");window.scrollTo({top:$("adsPanel").offsetTop,behavior:"smooth"});});
+ list.querySelectorAll("[data-ad-toggle]").forEach(b=>b.onclick=async()=>{const {error}=await client.from("site_ads").update({is_active:b.dataset.active!=="true"}).eq("id",b.dataset.adToggle);if(error)adStatus(error.message);await loadAds();});
+ list.querySelectorAll("[data-ad-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("यह विज्ञापन हटाएँ?"))return;const {error}=await client.from("site_ads").delete().eq("id",b.dataset.adDelete);if(error)adStatus(error.message);await loadAds();});
+}
+async function loadTicker(){const {data,error}=await client.from("site_settings").select("value").eq("key","ticker_text").maybeSingle();if(!error&&data)$("tickerSetting").value=data.value||"";}
+async function saveTicker(value){const {error}=await client.from("site_settings").upsert({key:"ticker_text",value},{onConflict:"key"});$("tickerStatus").textContent=error?"सेव नहीं हुआ: "+error.message:"वेबसाइट हेडलाइन सेव हो गई।";}
+$("tickerSaveBtn").onclick=()=>saveTicker($("tickerSetting").value.trim());
+$("tickerClearBtn").onclick=async()=>{$("tickerSetting").value="";await saveTicker("");};
+
 checkSession();
 })();

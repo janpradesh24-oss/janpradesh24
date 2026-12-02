@@ -1,33 +1,28 @@
-जनप्रदेश 24 NEWS — पूरा वेबसाइट पैकेज
+जनप्रदेश 24 NEWS — Complete Website + Admin Feature Update
 
-इस ZIP में:
-1. index.html — सार्वजनिक न्यूज़ वेबसाइट
-2. article.html + article.js — हर खबर का अलग पेज
-3. admin.html + admin.js — Admin Login, News Editor, फोटो/वीडियो upload, Draft/Publish, Edit/Delete, Publish/Unpublish
-4. site.js — प्रकाशित खबरें Supabase से वेबसाइट पर लोड
-5. style.css — responsive Hindi news portal design
-6. config.js — Supabase public URL/key
-7. setup.sql — Database, categories, RLS और Storage setup
+इस ZIP में आपकी भेजी हुई जनप्रदेश 24 NEWS की ब्रांडिंग/लोगो, सार्वजनिक वेबसाइट के सुधार और Ads Manager वाला Admin Panel शामिल है।
 
-सेटअप (एक बार):
-A. ZIP extract करें।
-B. Supabase > SQL Editor में setup.sql का पूरा code paste करके Run करें।
-C. Supabase > Authentication > Users > Add user से admin user बनाएँ:
-   Email: janpradesh24@gmail.com
-   Password: अपना मजबूत password बनाएँ (ChatGPT को न भेजें)।
-D. Authentication > Settings/Providers में public sign-ups OFF करें।
-E. GitHub repository के root में index.html, article.html, article.js, admin.html, admin.js, site.js, style.css, config.js अपडेट करें और setup.sql को भी रखें।
-F. आपका पुराना लोगो assets/janpradesh24-logo.png में हो तो वही इस्तेमाल होगा। assets folder और logo न हटाएँ।
-G. GitHub Pages deployment पूरा होने पर /admin.html खोलकर login करें।
+इस अपडेट में:
+• Admin Newsroom: खबर जोड़ना/एडिट/डिलीट, Publish/Draft, Breaking, फोटो/वीडियो, Preview, autosave, search/filter।
+• Ads Manager: विज्ञापन जोड़ना/एडिट/डिलीट, बैनर, URL, placement (Top/Feed/Article), ON/OFF, तारीख और क्रम।
+• Ticker/Headline settings।
+• Public homepage: responsive layout, category filters, खबर खोजें, breaking ticker, video news, ads slots।
+• Article page: WhatsApp share, Copy Link, native share, related news, article ads, dynamic browser title/description।
+• About, Contact, Team, Privacy Policy और Disclaimer pages।
+• आपकी भेजी हुई channel logo image को header में लगाया गया है।
 
-Admin:
-- फोटो JPG/PNG/WEBP; अधिकतम 10MB
-- वीडियो MP4/WEBM/MOV; अधिकतम 50MB
-- URL भी दे सकते हैं, या file upload कर सकते हैं
-- खबर Publish करने पर public homepage पर दिखनी चाहिए
+पुरानी खबरें:
+खबरें Supabase के news_posts/news_categories database में रहती हैं। यह package उन tables को delete या खाली नहीं करता। उसी config.js और उसी Supabase project का उपयोग करें; आपकी पुरानी खबरें वहीं से load होंगी। ZIP में config.js जानबूझकर नहीं रखा गया, क्योंकि उसमें आपकी project settings हैं।
 
-सुरक्षा:
-- config.js में केवल Supabase publishable/anon public key रखें।
-- Service Role/Secret key कभी वेबसाइट या ChatGPT में paste न करें।
-- SQL लिखने/अपडेट/डिलीट की अनुमति सिर्फ janpradesh24@gmail.com ईमेल को देता है।
-- Live deploy के बाद अभी भी समस्या हो तो error का screenshot भेजें। यह पैकेज live project पर deploy/test नहीं हुआ है।
+एक बार का setup:
+1) Supabase SQL Editor में ads_ticker_setup.sql पूरा Run करें। यह additive migration है; news tables को नहीं हटाता।
+2) GitHub repository में ZIP के root files को उसी root में upload/replace करें और assets/ folder में logo replace करें।
+3) config.js को अपने repo में जैसा है वैसा रहने दें।
+4) Commit changes करें और Pages deployment पूरा होने दें।
+5) Admin खोलें: https://janpradesh24-oss.github.io/janpradesh24/admin.html
+
+ध्यान दें:
+• वेबसाइट को यहाँ से आपके GitHub account में सीधे deploy नहीं किया गया है। ZIP तैयार है; upload/commit आपके account से होगा।
+• Ads की public rendering, Admin editing और scheduled date filtering शामिल है। Impressions/click analytics और automated revenue accounting इस package में अभी नहीं हैं।
+• GitHub Pages static site पर WhatsApp/Facebook crawler कभी-कभी JavaScript से बदले गए Open Graph metadata को नहीं पढ़ते। इसलिए article page में share buttons हैं, लेकिन हर article के लिए server-rendered social preview की 100% गारंटी नहीं है; उसके लिए prerender/server-side metadata service चाहिए।
+• पहले backup के रूप में repository की ZIP download कर लें। SQL migration destructive नहीं है, फिर भी backup रखना अच्छा है।
