@@ -1,7 +1,7 @@
 # जनप्रदेश 24 NEWS — Upgrade Setup (हिंदी)
 
 ## अभी क्या तैयार है
-इस Upgrade Branch में Admin Dashboard, Trash/Restore, Duplicate, Scheduled status, खबर Views, विज्ञापन Click/Impression tracking, Category Manager और SEO Title/Description के बदलाव तैयार किए गए हैं।
+इस Upgrade Branch में Admin Dashboard, Trash/Restore, Duplicate, Scheduled status, खबर Views, विज्ञापन Click/Impression tracking, Category Manager, SEO Title/Description और एक खबर में कई अतिरिक्त फोटो जोड़ने वाली Gallery के बदलाव तैयार किए गए हैं।
 
 ## जरूरी सावधानी
 - पहले से प्रकाशित खबरें, उनके UUID और article.html?id=... लिंक नहीं मिटाए जाते।
@@ -33,7 +33,7 @@ Supabase > Storage में `news-media` bucket मौजूद होना �
 1. PR #1 को main branch में merge करें।
 2. ऊपर बताई गई `professional_upgrade.sql` migration एक बार चलाएँ।
 3. GitHub Pages deployment पूरा होने दें।
-4. Admin में login करके category manager, article save, trash/restore, ad tracking और SEO fields जाँचें।
+4. Admin में login करके category manager, article save, multiple photo gallery, trash/restore, ad tracking और SEO fields जाँचें।
 5. किसी मौजूदा खबर को delete न करें; Trash/Restore का परीक्षण नई test खबर से करें।
 
 ## Rollback / समस्या
