@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), cfg=JP_CONFIG;
 const client=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const DRAFT_KEY="jp24_admin_unsaved_draft_v1";
-let quill, categoryRows=[], allPosts=[];
+let quill, categoryRows=[], allPosts=[], currentGalleryImages=[];
 const status=s=>$("status").textContent=s;
 const authStatus=s=>$("loginStatus").textContent=s;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -86,7 +86,7 @@ function restoreLocalDraft(){
 }
 function clearForm(){
  $("newsForm").reset();$("postId").value="";if(quill)quill.setText("");
- $("imageUrl").value="";$("videoUrl").value="";
+ $("imageUrl").value="";$("videoUrl").value="";currentGalleryImages=[];$("galleryFiles").value="";$("galleryHint").textContent="पुरानी गैलरी सुरक्षित रहेगी; नई फोटो इसमें जुड़ेंगी।";
  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
  $("draftHint").textContent="";status("नई खबर के लिए तैयार।");
 }
@@ -108,8 +108,9 @@ $("newsForm").onsubmit=async e=>{
   let image=$("imageUrl").value.trim(),video=$("videoUrl").value.trim();
   if($("imageFile").files[0])image=await upload($("imageFile").files[0],"image");
   if($("videoFile").files[0])video=await upload($("videoFile").files[0],"video");
+  const galleryImages=currentGalleryImages.slice();for(const file of [...$("galleryFiles").files])galleryImages.push(await upload(file,"image"));
   const id=$("postId").value;
-  const scheduleValue=$("scheduledAt").value;const scheduleIso=scheduleValue?new Date(scheduleValue).toISOString():null;const payload={title,subtitle:$("subtitle").value.trim(),seo_title:$("seoTitle").value.trim()||null,seo_description:$("seoDescription").value.trim()||null,scheduled_at:scheduleIso,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,category_id:Number($("category").value)||null,image_url:image||null,video_url:video||null,is_breaking:$("breaking").checked,is_published:$("publish").checked&&!scheduleIso,reporter:$("reporter").value.trim()||null,location:$("location").value.trim()||null,updated_at:new Date().toISOString()};
+  const scheduleValue=$("scheduledAt").value;const scheduleIso=scheduleValue?new Date(scheduleValue).toISOString():null;const payload={title,subtitle:$("subtitle").value.trim(),seo_title:$("seoTitle").value.trim()||null,seo_description:$("seoDescription").value.trim()||null,gallery_images:galleryImages,scheduled_at:scheduleIso,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,category_id:Number($("category").value)||null,image_url:image||null,video_url:video||null,is_breaking:$("breaking").checked,is_published:$("publish").checked&&!scheduleIso,reporter:$("reporter").value.trim()||null,location:$("location").value.trim()||null,updated_at:new Date().toISOString()};
   let result;if(id){delete payload.slug;result=await client.from("news_posts").update(payload).eq("id",id);}else result=await client.from("news_posts").insert(payload);
   if(result.error)throw result.error;
   status(scheduleIso?"खबर शेड्यूल हो गई। तय समय पर Admin खुलने पर प्रकाशित होगी।":($("publish").checked?"खबर प्रकाशित हो गई। वेबसाइट Refresh करके देखें।":"खबर Draft में सेव हो गई।"));
@@ -152,7 +153,7 @@ async function editPost(id){
  if(error){status(error.message);return;}
  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
  $("postId").value=data.id;$("title").value=data.title;$("scheduledAt").value=data.scheduled_at?new Date(data.scheduled_at).toISOString().slice(0,16):"";$("subtitle").value=data.subtitle||"";$("seoTitle").value=data.seo_title||"";$("seoDescription").value=data.seo_description||"";$("category").value=data.category_id||"";
- $("location").value=data.location||"";$("reporter").value=data.reporter||"";$("imageUrl").value=data.image_url||"";$("videoUrl").value=data.video_url||"";
+ $("location").value=data.location||"";$("reporter").value=data.reporter||"";$("imageUrl").value=data.image_url||"";$("videoUrl").value=data.video_url||"";currentGalleryImages=Array.isArray(data.gallery_images)?data.gallery_images:[];$("galleryFiles").value="";$("galleryHint").textContent=currentGalleryImages.length?currentGalleryImages.length+" पुरानी गैलरी फोटो सुरक्षित हैं; नई फोटो जोड़ सकते हैं।":"अभी कोई अतिरिक्त फोटो नहीं है।";
  $("breaking").checked=data.is_breaking;$("publish").checked=data.is_published;quill.root.innerHTML=data.content||"";
  $("draftHint").textContent="";status("खबर एडिट मोड में खुल गई। बदलाव करके सेव करें।");window.scrollTo({top:0,behavior:"smooth"});
 }
