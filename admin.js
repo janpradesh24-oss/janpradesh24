@@ -105,7 +105,7 @@ function renderPosts(){
  });
  $("postCount").textContent=`कुल ${allPosts.length} खबरें · फ़िल्टर में ${shown.length}`;
  if(!shown.length){list.innerHTML='<p class="muted">इस खोज/फ़िल्टर में कोई खबर नहीं मिली।</p>';return;}
- list.innerHTML=shown.map(p=>`<div class="newsitem"><div class="newsiteminfo"><h3>${esc(p.title)}</h3><small>${esc(p.news_categories?.name||"बिना श्रेणी")} · ${p.deleted_at?"Trash":(p.scheduled_at?"Scheduled":(p.is_published?"Published":"Draft"))}${p.is_breaking?" · Breaking":""} · Views ${p.view_count||0} · ${new Date(p.created_at).toLocaleDateString("hi-IN")}</small></div><div class="actions">${p.deleted_at?`<button class="btn secondary" data-restore="${esc(p.id)}">Restore</button>`:`<button class="btn light" data-edit="${esc(p.id)}">Edit</button><button class="btn secondary" data-toggle="${esc(p.id)}" data-pub="${p.is_published}">${p.is_published?"Unpublish":"Publish"}</button><button class="btn danger" data-del="${esc(p.id)}">Trash</button>`}</div></div>`).join("");
+ list.innerHTML=shown.map(p=>`<div class="newsitem"><div class="newsiteminfo"><h3>${esc(p.title)}</h3><small>${esc(p.news_categories?.name||"बिना श्रेणी")} · ${p.deleted_at?"Trash":(p.scheduled_at?"Scheduled":(p.is_published?"Published":"Draft"))}${p.is_breaking?" · Breaking":""} · Views ${p.view_count||0} · ${new Date(p.created_at).toLocaleDateString("hi-IN")}</small></div><div class="actions">${p.deleted_at?`<button class="btn secondary" data-restore="${esc(p.id)}">Restore</button>`:`<button class="btn light" data-edit="${esc(p.id)}">Edit</button><button class="btn light" data-duplicate="${esc(p.id)}">Duplicate</button><button class="btn secondary" data-toggle="${esc(p.id)}" data-pub="${p.is_published}">${p.is_published?"Unpublish":"Publish"}</button><button class="btn danger" data-del="${esc(p.id)}">Trash</button>`}</div></div>`).join("");
 }
 async function loadPosts(){
  const list=$("postsList");list.innerHTML="लोड हो रहा है…";
@@ -115,8 +115,9 @@ async function loadPosts(){
 }
 $("postSearch").addEventListener("input",renderPosts);$("postCategoryFilter").addEventListener("change",renderPosts);$("postStatusFilter").addEventListener("change",renderPosts);
 $("postsList").addEventListener("click",async e=>{
- const edit=e.target.closest("[data-edit]"),toggle=e.target.closest("[data-toggle]"),del=e.target.closest("[data-del]"),restore=e.target.closest("[data-restore]");
+ const edit=e.target.closest("[data-edit]"),duplicate=e.target.closest("[data-duplicate]"),toggle=e.target.closest("[data-toggle]"),del=e.target.closest("[data-del]"),restore=e.target.closest("[data-restore]");
  if(edit){await editPost(edit.dataset.edit);return;}
+ if(duplicate){await editPost(duplicate.dataset.duplicate);$("postId").value="";$("title").value=$("title").value+" — कॉपी";$("publish").checked=false;$("scheduledAt").value="";status("कॉपी तैयार है। शीर्षक/विवरण जाँचकर नई खबर के रूप में सेव करें।");window.scrollTo({top:0,behavior:"smooth"});return;}
  if(restore){if(!confirm("इस खबर को Trash से वापस लाएँ?"))return;const {error}=await client.from("news_posts").update({deleted_at:null,updated_at:new Date().toISOString()}).eq("id",restore.dataset.restore);if(error)alert(error.message);await loadPosts();return;}
  if(toggle){toggle.disabled=true;const {error}=await client.from("news_posts").update({is_published:toggle.dataset.pub!=="true",updated_at:new Date().toISOString()}).eq("id",toggle.dataset.toggle);if(error)alert(error.message);await loadPosts();return;}
  if(del){if(!confirm("खबर को Trash में भेजें? इसे बाद में Restore किया जा सकेगा।"))return;const {error}=await client.from("news_posts").update({deleted_at:new Date().toISOString(),is_published:false,scheduled_at:null,updated_at:new Date().toISOString()}).eq("id",del.dataset.del);if(error)alert(error.message);await loadPosts();}
