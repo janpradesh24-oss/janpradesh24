@@ -2,8 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>जनप्रदेश 24 NEWS | प्रदेश से देश तक</title>
-<meta name="description" content="जनप्रदेश 24 NEWS की मध्यप्रदेश, गुना, आरोन और देश की ताज़ा खबरें। सच की आवाज़... जनता के साथ।">
+<title>जनप्रदेश 24 NEWS | मध्यप्रदेश की ताज़ा खबरें</title>
+<meta name="description" content="जनप्रदेश 24 NEWS पर पढ़ें मध्यप्रदेश, गुना, आरोन और देश की ताज़ा खबरें। सच की आवाज़... जनता के साथ।">
 <meta name="theme-color" content="#c90018">
 <link rel="canonical" href="https://janpradesh24-oss.github.io/janpradesh24/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="जनप्रदेश 24 NEWS"><meta property="og:title" content="जनप्रदेश 24 NEWS | प्रदेश से देश तक"><meta property="og:description" content="मध्यप्रदेश, गुना, आरोन और देश की ताज़ा खबरें। सच की आवाज़... जनता के साथ।"><meta property="og:url" content="https://janpradesh24-oss.github.io/janpradesh24/"><meta property="og:image" content="https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png">
@@ -11,19 +11,22 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"जनप्रदेश 24 NEWS","url":"https://janpradesh24-oss.github.io/janpradesh24/","logo":"https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png","slogan":"सच की आवाज़... जनता के साथ","email":"janpradesh24@gmail.com","telephone":"+91-7067439825"}</script>
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
-</head><body>
+</head>
+<body>
 <div class="topline"><div class="wrap topflex"><span>प्रदेश से देश तक</span><span id="date"></span></div></div>
-<header class="mast wrap"><a class="brand" href="index.html"><img src="assets/janpradesh24-logo.png" alt="जनप्रदेश 24 NEWS लोगो"><span><b>जनप्रदेश <em>24</em> NEWS</b><small>सच की आवाज़... जनता के साथ</small></span></a></header>
-<nav class="nav"><div class="wrap navitems"><a href="index.html">होम</a><a href="#मध्यप्रदेश">मध्यप्रदेश</a><a href="#गुना">गुना</a><a href="#आरोन">आरोन</a><a href="#देश">देश</a><a href="#वीडियो">वीडियो</a></div></nav>
-<div class="wrap breaking"><b>ब्रेकिंग न्यूज़</b><span id="breakingText">जनप्रदेश 24 NEWS — प्रदेश से देश तक</span></div>
+<header class="mast wrap"><a class="brand" href="index.html"><img src="assets/janpradesh24-logo.png" alt="जनप्रदेश 24 NEWS लोगो"><span><b>जनप्रदेश <em>24</em> NEWS</b><small>सच की आवाज़... जनता के साथ</small></span></a><a class="mast-contact" href="contact.html">खबर भेजें <span>7067439825</span></a></header>
+<nav class="nav"><div class="wrap navitems"><a href="#topStories">मुख्य खबरें</a><a href="#latestNews">ताज़ा खबरें</a><a href="#districtFilters" data-place-link="गुना">गुना</a><a href="#districtFilters" data-place-link="आरोन">आरोन</a><a href="#districtFilters" data-place-link="मध्यप्रदेश">मध्यप्रदेश</a><a href="#districtFilters" data-place-link="देश">देश</a><a href="#videoSection">वीडियो</a></div></nav>
+<div class="wrap breaking"><b><span class="live-dot"></span> ब्रेकिंग न्यूज़</b><span id="breakingText">जनप्रदेश 24 NEWS — प्रदेश से देश तक</span></div>
 <div class="wrap ad-slot ad-top" id="adTop" aria-label="विज्ञापन"></div>
 <main class="wrap">
-<div class="sectionhead"><h1>ताज़ा खबरें</h1><small>Latest News</small></div>
+<section class="top-stories-section" aria-labelledby="topStoriesTitle"><div class="sectionhead"><h1 id="topStoriesTitle">आज की प्रमुख खबरें</h1><small>TOP STORIES</small></div><div id="topStories" class="top-stories"><p class="muted">खबरें लोड हो रही हैं…</p></div></section>
+<section id="latestNews"><div class="sectionhead"><h2>ताज़ा खबरें</h2><small>LATEST NEWS</small></div>
 <div class="searchbar"><input id="newsSearch" type="search" placeholder="खबर खोजें — हेडलाइन, स्थान या खबर..." aria-label="खबर खोजें"><button id="searchClear" type="button">साफ़ करें</button></div>
+<div class="district-filter-wrap"><strong>क्षेत्र चुनें:</strong><div id="districtFilters" class="district-filters"><button class="active" data-place="सभी">सभी खबरें</button><button data-place="गुना">गुना</button><button data-place="आरोन">आरोन</button><button data-place="अशोकनगर">अशोकनगर</button><button data-place="विदिशा">विदिशा</button><button data-place="मध्यप्रदेश">मध्यप्रदेश</button><button data-place="देश">देश</button></div></div>
 <div id="categoryFilters" class="filters"></div>
-<div id="adFeed" class="ad-slot ad-feed" aria-label="विज्ञापन"></div>
-<div id="newsGrid" class="newsgrid"><p class="muted">खबरें लोड हो रही हैं…</p></div>
-<div class="sectionhead" id="वीडियो"><h2>वीडियो खबरें</h2></div><div id="videoGrid" class="newsgrid"><p class="muted">वीडियो खबरें लोड हो रही हैं…</p></div>
+<div class="wrap ad-slot ad-feed" id="adFeed" aria-label="विज्ञापन"></div>
+<div id="newsGrid" class="newsgrid"><p class="muted">खबरें लोड हो रही हैं…</p></div></section>
+<section id="videoSection"><div class="sectionhead"><h2>वीडियो खबरें</h2><small>WATCH NEWS</small></div><div id="videoGrid" class="newsgrid"><p class="muted">वीडियो खबरें लोड हो रही हैं…</p></div></section>
 </main>
-<footer><div class="wrap foot"><b>जनप्रदेश 24 NEWS</b><span>प्रदेश से देश तक | Editor-in-Chief: Amit Rajak</span></div><div class="wrap footlinks"><a href="about.html">हमारे बारे में</a><a href="contact.html">संपर्क</a><a href="team.html">हमारी टीम</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></footer>
+<footer><div class="wrap foot"><b>जनप्रदेश 24 NEWS</b><span>सच की आवाज़... जनता के साथ | Editor-in-Chief: Amit Rajak</span></div><div class="wrap footlinks"><a href="about.html">हमारे बारे में</a><a href="contact.html">संपर्क</a><a href="team.html">हमारी टीम</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div><div class="wrap footer-contact">खबर भेजने या प्रकाशित करवाने के लिए: <a href="tel:+917067439825">7067439825</a> · <a href="mailto:janpradesh24@gmail.com">janpradesh24@gmail.com</a></div></footer>
 <script src="site.js"></script></body></html>
