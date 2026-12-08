@@ -18,7 +18,7 @@ const plain = value => String(value ?? "").replace(/<script\b[^>]*>[\s\S]*?<\/sc
 
 async function main() {
   const endpoint = url.replace(/\/$/, "") +
-    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,created_at,updated_at,location,reporter,is_published&is_published=eq.true&order=created_at.desc&limit=2000";
+    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,gallery_images,created_at,updated_at,location,reporter,is_published&is_published=eq.true&order=created_at.desc&limit=2000";
   const response = await fetch(endpoint, { headers: { apikey: key, Authorization: "Bearer " + key } });
   if (!response.ok) throw new Error("Supabase fetch failed: " + response.status + " " + await response.text());
   const posts = await response.json();
@@ -38,7 +38,7 @@ async function main() {
     const redirectUrl = BASE + "/article.html?id=" + encodeURIComponent(post.id);
     const title = plain(post.title) + " | जनप्रदेश 24 NEWS";
     const description = plain(post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
-    const image = post.image_url || LOGO;
+    const image = publicImage(post);
     const date = post.created_at || new Date().toISOString();
     const html = `<!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,7 +46,7 @@ async function main() {
 <link rel="canonical" href="${esc(pageUrl)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="जनप्रदेश 24 NEWS">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(post.title)}">
+<meta property="og:image" content="${esc(image)}"><meta property="og:image:secure_url" content="${esc(image)}"><meta property="og:image:alt" content="${esc(post.title)}">
 <meta property="og:url" content="${esc(pageUrl)}"><meta property="article:published_time" content="${esc(date)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
