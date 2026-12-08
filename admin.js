@@ -3,6 +3,9 @@
 const $=id=>document.getElementById(id), cfg=JP_CONFIG;
 const client=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const DRAFT_KEY="jp24_admin_unsaved_draft_v1";
+const PREVIEW_ENDPOINT=cfg.SUPABASE_URL.replace(/\\/$/,"")+"/functions/v1/news-preview";
+const previewLink=id=>PREVIEW_ENDPOINT+"?id="+encodeURIComponent(id);
+async function copyText(value){if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);return true;}const box=document.createElement("textarea");box.value=value;box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();const ok=document.execCommand("copy");box.remove();if(!ok)throw Error("कॉपी उपलब्ध नहीं");}
 let quill, categoryRows=[], allPosts=[], currentGalleryImages=[];
 const status=s=>$("status").textContent=s;
 const authStatus=s=>$("loginStatus").textContent=s;
@@ -122,9 +125,15 @@ $("newsForm").onsubmit=async e=>{
   const galleryImages=currentGalleryImages.slice();for(const file of [...$("galleryFiles").files])galleryImages.push(await upload(file,"image"));
   const id=$("postId").value;
   const scheduleValue=$("scheduledAt").value;const scheduleIso=scheduleValue?new Date(scheduleValue).toISOString():null;const payload={title,subtitle:$("subtitle").value.trim(),seo_title:$("seoTitle").value.trim()||null,seo_description:$("seoDescription").value.trim()||null,gallery_images:galleryImages,scheduled_at:scheduleIso,slug:slugify(title)+"-"+Date.now().toString().slice(-6),content,category_id:Number($("category").value)||null,image_url:image||null,video_url:video||null,is_breaking:$("breaking").checked,is_published:$("publish").checked&&!scheduleIso,reporter:$("reporter").value.trim()||null,location:$("location").value.trim()||null,updated_at:new Date().toISOString()};
-  let result;if(id){delete payload.slug;result=await client.from("news_posts").update(payload).eq("id",id);}else result=await client.from("news_posts").insert(payload);
+  let result,savedId=id;
+  if(id){delete payload.slug;result=await client.from("news_posts").update(payload).eq("id",id);}
+  else {result=await client.from("news_posts").insert(payload).select("id").single();savedId=result.data?.id;}
   if(result.error)throw result.error;
-  status(scheduleIso?"खबर शेड्यूल हो गई। तय समय पर Admin खुलने पर प्रकाशित होगी।":($("publish").checked?"खबर प्रकाशित हो गई। वेबसाइट Refresh करके देखें।":"खबर Draft में सेव हो गई।"));
+  if(!scheduleIso && $("publish").checked && savedId){
+   const shareUrl=previewLink(savedId);
+   try{await copyText(shareUrl);status("खबर प्रकाशित हो गई। फोटो-प्रिव्यू वाला लिंक कॉपी हो गया: "+shareUrl);}
+   catch(copyError){status("खबर प्रकाशित हो गई। शेयर लिंक: "+shareUrl);}
+  }else status(scheduleIso?"खबर शेड्यूल हो गई। तय समय पर Admin खुलने पर प्रकाशित होगी।":($("publish").checked?"खबर प्रकाशित हो गई।":"खबर Draft में सेव हो गई।"));
   clearForm();await loadPosts();
  }catch(err){console.error(err);status("सेव नहीं हुआ: "+(err.message||"त्रुटि"));}
  finally{btn.disabled=false;}
@@ -152,8 +161,9 @@ async function loadPosts(){
 }
 $("postSearch").addEventListener("input",renderPosts);$("postCategoryFilter").addEventListener("change",renderPosts);$("postStatusFilter").addEventListener("change",renderPosts);
 $("postsList").addEventListener("click",async e=>{
- const edit=e.target.closest("[data-edit]"),duplicate=e.target.closest("[data-duplicate]"),toggle=e.target.closest("[data-toggle]"),del=e.target.closest("[data-del]"),restore=e.target.closest("[data-restore]");
+ const edit=e.target.closest("[data-edit]"),share=e.target.closest("[data-share]"),duplicate=e.target.closest("[data-duplicate]"),toggle=e.target.closest("[data-toggle]"),del=e.target.closest("[data-del]"),restore=e.target.closest("[data-restore]");
  if(edit){await editPost(edit.dataset.edit);return;}
+ if(share){try{await copyText(previewLink(share.dataset.share));status("फोटो-प्रिव्यू वाला लिंक कॉपी हो गया।");}catch(err){status("लिंक कॉपी नहीं हुआ: "+err.message);}return;}
  if(duplicate){await editPost(duplicate.dataset.duplicate);$("postId").value="";$("title").value=$("title").value+" — कॉपी";$("publish").checked=false;$("scheduledAt").value="";status("कॉपी तैयार है। शीर्षक/विवरण जाँचकर नई खबर के रूप में सेव करें।");window.scrollTo({top:0,behavior:"smooth"});return;}
  if(restore){if(!confirm("इस खबर को Trash से वापस लाएँ?"))return;const {error}=await client.from("news_posts").update({deleted_at:null,updated_at:new Date().toISOString()}).eq("id",restore.dataset.restore);if(error)alert(error.message);await loadPosts();return;}
  if(toggle){toggle.disabled=true;const {error}=await client.from("news_posts").update({is_published:toggle.dataset.pub!=="true",updated_at:new Date().toISOString()}).eq("id",toggle.dataset.toggle);if(error)alert(error.message);await loadPosts();return;}
