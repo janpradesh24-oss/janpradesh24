@@ -15,6 +15,18 @@ const plain = value => String(value ?? "").replace(/<script\b[^>]*>[\s\S]*?<\/sc
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
   .replace(/\s+/g, " ").trim();
+const publicImage = (post) => {
+  const gallery = Array.isArray(post.gallery_images) ? post.gallery_images : [];
+  const candidate = post.image_url || gallery.map(item =>
+    typeof item === "string" ? item : (item?.url || item?.image_url)
+  ).find(Boolean) || LOGO;
+  try {
+    const parsed = new URL(candidate, BASE);
+    return /^https?:$/.test(parsed.protocol) ? parsed.href : LOGO;
+  } catch {
+    return LOGO;
+  }
+};
 
 async function main() {
   const endpoint = url.replace(/\/$/, "") +
