@@ -41,3 +41,18 @@ SQL file: https://github.com/janpradesh24-oss/janpradesh24/blob/main/professiona
 - कोई पुरानी reset/setup SQL script दोबारा न चलाएँ।
 - किसी SQL error पर existing tables या policies manually delete न करें; पहले error जाँचें।
 - नियमित database backup रखें।
+
+
+## WhatsApp पर तुरंत फोटो-प्रिव्यू — Edge Function (नया)
+अब Admin में Publish करने पर फोटो-प्रिव्यू वाला शेयर लिंक अपने-आप कॉपी होगा। इसके लिए एक बार Supabase Edge Function deploy करना जरूरी है:
+
+1. Supabase Dashboard खोलें → अपने JanPradesh24 project में जाएँ।
+2. **Edge Functions** → **Deploy a new function** → **Via Editor** चुनें।
+3. Function का नाम ठीक यही रखें: `news-preview`।
+4. GitHub में `supabase/functions/news-preview/index.ts` की पूरी सामग्री कॉपी करके Editor में पेस्ट करें और Deploy करें।
+5. Function की URL इस रूप में होनी चाहिए: `https://hzxasyumqgmvjdatorot.supabase.co/functions/v1/news-preview`।
+6. Admin पेज को Refresh करें। अब नई खबर Publish करने पर लिंक अपने-आप कॉपी होगा; पहले से प्रकाशित खबरों के सामने **लिंक कॉपी** बटन मिलेगा।
+
+यह Function केवल प्रकाशित और Trash में न गई खबर का डेटा पढ़ता है। यह Supabase की public anon/publishable key से पढ़ता है; इसमें service-role key या database write permission नहीं है। OG title, description और image सर्वर से HTML में मिलते हैं, फिर सामान्य पाठक को वेबसाइट के article page पर भेज दिया जाता है।
+
+**महत्वपूर्ण:** WhatsApp अपने सर्वर पर लिंक का preview cache कर सकता है। पहली बार नया लिंक भेजने पर crawler को URL fetch करना होगा; पुराने भेजे जा चुके लिंक का cached preview WhatsApp तुरंत refresh करने की गारंटी नहीं देता। नई खबरों के लिए Admin से कॉपी किया गया नया Edge Function URL ही भेजें।
