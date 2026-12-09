@@ -1,0 +1,2 @@
+[functions.news-preview]
+verify_jwt = false
