@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
   endpoint.searchParams.set("id", "eq." + id);
   endpoint.searchParams.set("is_published", "eq.true");
   endpoint.searchParams.set("limit", "1");
-  const result = await fetch(endpoint, { headers: { apikey: anonKey, Authorization: "Bearer " + anonKey } });
+  const result = await fetch(endpoint, { headers: { apikey: anonKey } });
   if (!result.ok) return new Response("खबर लोड नहीं हो सकी", { status: 502 });
   const rows = await result.json();
   const post = rows?.[0];
