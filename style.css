@@ -64,3 +64,55 @@ footer{margin-top:42px}.footer-contact{font-size:12px;color:#bbb;margin-top:15px
 
 /* Rotating official JanPradesh 24 logo for image-free news cards */
 .story-visual-placeholder .jp-logo-orbit{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #c90018;box-shadow:0 5px 18px #7a102433,0 0 0 6px #c9001812;animation:jpLogoSpin 12s linear infinite}.story-visual-placeholder .jp-logo-orbit:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed #c9001870;animation:jpLogoSpin 18s linear infinite reverse}.story-visual-placeholder .jp-logo-orbit img{width:62px;height:62px;max-width:100%;max-height:100%;object-fit:contain;border-radius:50%;background:#fff}.story-visual-placeholder .placeholder-brand{margin-top:2px}.lead-story .story.no-photo .jp-logo-orbit{width:104px;height:104px;border-color:#fff;box-shadow:0 5px 25px #0008,0 0 0 7px #ffffff20}.lead-story .story.no-photo .jp-logo-orbit img{width:86px;height:86px}.lead-story .story.no-photo .jp-logo-orbit:before{border-color:#ffffff80}.side-stories .story.no-photo .jp-logo-orbit{width:42px;height:42px;border-width:2px}.side-stories .story.no-photo .jp-logo-orbit img{width:34px;height:34px}.side-stories .story.no-photo .jp-logo-orbit:before{inset:-5px}.side-stories .story.no-photo .placeholder-brand{font-size:9px}@keyframes jpLogoSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.story-visual-placeholder .jp-logo-orbit,.story-visual-placeholder .jp-logo-orbit:before{animation:none}}
+
+/* Editorial newsroom redesign: premium masthead and image-free story art */
+.mast{padding:16px 0 18px;min-height:112px}
+.brand{gap:15px;min-width:0}
+.brand img{width:124px!important;height:82px!important;object-fit:contain;border-radius:0!important;filter:drop-shadow(0 4px 5px #0002)}
+.brand>span{border-left:3px solid var(--red);padding-left:14px}
+.brand b{font-size:clamp(22px,3vw,32px);letter-spacing:-.5px}
+.brand small{font-size:12px;font-weight:700;color:#555;letter-spacing:.2px}
+.mast-contact{border:1px solid #f0d5d9;background:linear-gradient(135deg,#fff,#fff5f6);padding:9px 13px;border-radius:7px}
+.nav{background:linear-gradient(90deg,#a90016,#df001e 52%,#a90016)}
+.nav a{padding:14px 18px;font-size:14px}
+.breaking{border-radius:8px;box-shadow:0 3px 14px #8b00130d;min-height:48px}
+.breaking b{padding:12px 17px;font-size:14px}
+.top-stories-section{margin-top:12px}
+.sectionhead{border-bottom:2px solid #c90018;padding-bottom:11px;margin-bottom:20px}
+.sectionhead h1,.sectionhead h2{letter-spacing:-.3px}
+.top-stories{gap:18px}
+.lead-story .story{border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #17171718}
+.lead-story .story img{height:410px}
+.lead-story .storybody{padding:26px;background:linear-gradient(transparent 0%,#000b 38%,#000f 100%)}
+.lead-story .story h3{font-size:clamp(22px,3vw,31px)}
+.side-stories{gap:12px}
+.side-stories .compact-story{border:1px solid #ececef;border-radius:10px;overflow:hidden}
+.newsgrid{gap:18px}
+.newsgrid .story{border:1px solid #ececef;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #1010100b}
+.newsgrid .story img{height:190px}
+.storybody{padding:14px 15px}
+.story h3{letter-spacing:-.15px}
+.story.no-photo .story-visual-placeholder{height:190px;min-height:190px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px 18px;color:#fff;background:radial-gradient(ellipse at 80% 20%,#d5d9e033 0,transparent 35%),linear-gradient(125deg,#17191f 0%,#252a34 46%,#570d1b 100%);border-bottom:4px solid #c90018}
+.story.no-photo .story-visual-placeholder:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 28px,#ffffff08 29px 30px);pointer-events:none}
+.story.no-photo .visual-kicker{position:relative;z-index:2;font-size:10px;letter-spacing:1.4px;font-weight:800;color:#fff;opacity:.86}
+.story.no-photo .visual-orb{position:absolute;width:150px;height:150px;border-radius:50%;right:22px;top:18px;border:1px solid #ffffff45;background:radial-gradient(circle at 35% 30%,#ffffff22,transparent 58%),radial-gradient(circle,#c9001828 0 38%,transparent 39%);box-shadow:0 0 0 12px #ffffff08,0 0 0 28px #ffffff05}
+.story.no-photo .visual-orb:before,.story.no-photo .visual-orb:after{content:"";position:absolute;inset:19px;border:1px solid #ffffff35;border-radius:50%;transform:rotate(35deg) scaleX(.55)}
+.story.no-photo .visual-orb:after{transform:rotate(-35deg) scaleX(.55)}
+.story.no-photo .visual-lines{position:absolute;left:0;right:0;bottom:28px;height:30px;background:linear-gradient(165deg,transparent 0 30%,#c90018 31% 38%,transparent 39% 50%,#ffffff 51% 54%,transparent 55%);opacity:.9}
+.story.no-photo .visual-category{position:relative;z-index:2;display:inline-block;background:#c90018;color:white;border-radius:3px;padding:5px 10px;font-size:11px;font-weight:800;box-shadow:0 3px 10px #0004}
+.story.no-photo .visual-caption{position:relative;z-index:2;font-size:10px;color:#ffffffb8;font-weight:700;letter-spacing:.35px}
+.story.no-photo .storybody{background:linear-gradient(180deg,#fff,#fffafb)}
+.story.no-photo .storybody:before{content:"NEWS UPDATE";display:block;color:#c90018;font-family:Arial,sans-serif;font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:7px}
+.story.no-photo .tag{background:#fff0f2;border-left:2px solid #c90018}
+.lead-story .story.no-photo .story-visual-placeholder{height:410px;min-height:410px;padding:25px 28px;background:radial-gradient(ellipse at 76% 25%,#ffffff20,transparent 34%),linear-gradient(125deg,#10141c,#292d37 48%,#720e20)}
+.lead-story .story.no-photo .visual-orb{width:230px;height:230px;right:55px;top:45px}
+.lead-story .story.no-photo .visual-kicker{font-size:13px}
+.lead-story .story.no-photo .visual-category{font-size:13px}
+.lead-story .story.no-photo .visual-caption{font-size:12px}
+.side-stories .story.no-photo .story-visual-placeholder{height:100%;min-height:100px;padding:9px;gap:8px}
+.side-stories .story.no-photo .visual-orb{width:72px;height:72px;right:7px;top:8px}
+.side-stories .story.no-photo .visual-kicker{font-size:7px;letter-spacing:.7px}
+.side-stories .story.no-photo .visual-category{font-size:8px;padding:3px 6px}
+.side-stories .story.no-photo .visual-caption{font-size:7px}
+@media(max-width:760px){.mast{min-height:92px}.brand img{width:92px!important;height:66px!important}.brand>span{padding-left:10px}.brand b{font-size:22px}.mast-contact{padding:7px 9px}.lead-story .story.no-photo .story-visual-placeholder{height:320px;min-height:320px}.lead-story .story img{height:320px}.side-stories .story.no-photo .story-visual-placeholder{min-height:100px}}
+@media(max-width:520px){.mast{padding:10px 0 12px}.brand{gap:9px}.brand img{width:76px!important;height:56px!important}.brand>span{padding-left:8px}.brand b{font-size:18px}.brand small{font-size:9px}.mast-contact{font-size:9px;padding:6px 7px}.mast-contact span{font-size:12px}.nav a{padding:12px 14px}.top-stories{gap:10px}.lead-story .story.no-photo .story-visual-placeholder{height:255px;min-height:255px;padding:16px}.lead-story .story.no-photo .visual-orb{width:145px;height:145px;right:22px;top:25px}.lead-story .story img{height:255px}.side-stories{gap:8px}.side-stories .story.no-photo .story-visual-placeholder{min-height:95px;padding:7px}.side-stories .story.no-photo .visual-orb{width:55px;height:55px}.newsgrid{gap:11px}.newsgrid .story img{height:150px}}
