@@ -49,10 +49,13 @@ async function main() {
     const pageUrl = BASE + "/news/" + encodeURIComponent(post.id) + "/";
     const title = plain(post.title) + " | जनप्रदेश 24 NEWS";
     const description = plain(post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
+    const articleText = plain(post.content);
+    const subtitle = plain(post.subtitle);
     const image = publicImage(post);
     const date = post.created_at || new Date().toISOString();
     const html = `<!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(pageUrl)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="जनप्रदेश 24 NEWS">
@@ -62,8 +65,11 @@ async function main() {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
 </head><body style="font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:16px;line-height:1.7">
-<main><img src="${esc(image)}" alt="${esc(post.title)}" style="width:100%;height:auto;max-height:420px;object-fit:cover">
-<h1>${esc(post.title)}</h1><p>${esc(description)}</p>
+<header><a href="${esc(BASE + "/")}" style="color:#b5121b;font-weight:bold;text-decoration:none">जनप्रदेश 24 — सच की आवाज़... जनता के साथ</a></header>
+<main><article><h1>${esc(post.title)}</h1>${subtitle ? `<h2>${esc(subtitle)}</h2>` : ""}
+<p><small>प्रकाशित: ${esc(new Date(date).toLocaleDateString("hi-IN", { timeZone: "Asia/Kolkata" }))} · ${esc(post.location || "मध्यप्रदेश")} · जनप्रदेश 24</small></p>
+<img src="${esc(image)}" alt="${esc(post.title)}" style="display:block;width:100%;height:auto;max-height:480px;object-fit:contain">
+<p>${esc(articleText || description)}</p>
 <p><a href="${esc(BASE + "/article.html?id=" + encodeURIComponent(post.id))}">पूरी खबर पढ़ें — जनप्रदेश 24</a></p></article></main></body></html>`;
     fs.writeFileSync(path.join(dir, "index.html"), html);
     urls.push(["/news/" + encodeURIComponent(post.id) + "/", "weekly", "0.8", post.updated_at || post.created_at]);
