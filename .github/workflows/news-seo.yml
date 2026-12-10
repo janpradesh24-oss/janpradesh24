@@ -10,6 +10,7 @@ on:
       - "scripts/build-news-seo.js"
       - ".github/workflows/news-seo.yml"
       - "config.js"
+      - "admin.js"
 
 permissions:
   contents: write
