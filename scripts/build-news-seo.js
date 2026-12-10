@@ -30,7 +30,7 @@ const publicImage = (post) => {
 
 async function main() {
   const endpoint = url.replace(/\/$/, "") +
-    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,gallery_images,created_at,updated_at,location,reporter,is_published&is_published=eq.true&order=created_at.desc&limit=2000";
+    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,gallery_images,created_at,updated_at,location,reporter,is_published,deleted_at&is_published=eq.true&deleted_at=is.null&order=created_at.desc&limit=2000";
   const response = await fetch(endpoint, { headers: { apikey: key, Authorization: "Bearer " + key } });
   if (!response.ok) throw new Error("Supabase fetch failed: " + response.status + " " + await response.text());
   const posts = await response.json();
