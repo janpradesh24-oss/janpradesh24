@@ -47,7 +47,6 @@ async function main() {
     const dir = path.join("news", String(post.id));
     fs.mkdirSync(dir, { recursive: true });
     const pageUrl = BASE + "/news/" + encodeURIComponent(post.id) + "/";
-    const redirectUrl = BASE + "/article.html?id=" + encodeURIComponent(post.id);
     const title = plain(post.title) + " | जनप्रदेश 24 NEWS";
     const description = plain(post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
     const image = publicImage(post);
