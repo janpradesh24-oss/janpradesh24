@@ -116,3 +116,29 @@ footer{margin-top:42px}.footer-contact{font-size:12px;color:#bbb;margin-top:15px
 .side-stories .story.no-photo .visual-caption{font-size:7px}
 @media(max-width:760px){.mast{min-height:92px}.brand img{width:92px!important;height:66px!important}.brand>span{padding-left:10px}.brand b{font-size:22px}.mast-contact{padding:7px 9px}.lead-story .story.no-photo .story-visual-placeholder{height:320px;min-height:320px}.lead-story .story img{height:320px}.side-stories .story.no-photo .story-visual-placeholder{min-height:100px}}
 @media(max-width:520px){.mast{padding:10px 0 12px}.brand{gap:9px}.brand img{width:76px!important;height:56px!important}.brand>span{padding-left:8px}.brand b{font-size:18px}.brand small{font-size:9px}.mast-contact{font-size:9px;padding:6px 7px}.mast-contact span{font-size:12px}.nav a{padding:12px 14px}.top-stories{gap:10px}.lead-story .story.no-photo .story-visual-placeholder{height:255px;min-height:255px;padding:16px}.lead-story .story.no-photo .visual-orb{width:145px;height:145px;right:22px;top:25px}.lead-story .story img{height:255px}.side-stories{gap:8px}.side-stories .story.no-photo .story-visual-placeholder{min-height:95px;padding:7px}.side-stories .story.no-photo .visual-orb{width:55px;height:55px}.newsgrid{gap:11px}.newsgrid .story img{height:150px}}
+
+/* Final correction: real styling for the editorial artwork used by site.js */
+.story.no-photo .story-visual-placeholder{isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:180px;height:180px;padding:16px 18px;overflow:hidden;color:#fff;background:radial-gradient(circle at 78% 30%,#ffffff20 0 2%,transparent 30%),linear-gradient(120deg,#101820 0%,#27313b 56%,#650d20 100%);border-bottom:4px solid #c90018}
+.story.no-photo .story-visual-placeholder:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 22px,#ffffff0a 23px 24px)}
+.story.no-photo .visual-kicker{font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#fff;opacity:.9}
+.story.no-photo .visual-orb{position:absolute;right:18px;top:18px;width:130px;height:130px;border:1px solid #ffffff55;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff2b,transparent 55%),radial-gradient(circle,#c9001830 0 36%,transparent 37%);box-shadow:0 0 0 10px #ffffff09,0 0 0 23px #ffffff06}
+.story.no-photo .visual-orb:before,.story.no-photo .visual-orb:after{content:"";position:absolute;inset:15px;border:1px solid #ffffff40;border-radius:50%;transform:scaleX(.5) rotate(35deg)}
+.story.no-photo .visual-orb:after{transform:scaleX(.5) rotate(-35deg)}
+.story.no-photo .visual-lines{position:absolute;left:0;right:0;bottom:23px;height:24px;background:linear-gradient(165deg,transparent 0 34%,#d0001d 35% 43%,transparent 44% 55%,#ffffff 56% 59%,transparent 60%);opacity:.9}
+.story.no-photo .visual-category{position:relative;z-index:1;display:inline-block;padding:5px 10px;border-radius:3px;background:#c90018;color:#fff;font-size:11px;font-weight:800}
+.story.no-photo .visual-caption{position:relative;z-index:1;color:#ffffffc9;font-size:10px;font-weight:700;letter-spacing:.4px}
+.story.no-photo .storybody:before{content:"";display:none}
+.lead-story .story.no-photo .story-visual-placeholder{height:390px;min-height:390px;padding:25px 28px;background:radial-gradient(circle at 78% 27%,#ffffff24,transparent 29%),linear-gradient(120deg,#0d141d,#29333d 55%,#6b0b20)}
+.lead-story .story.no-photo .visual-orb{width:220px;height:220px;right:48px;top:42px}
+.lead-story .story.no-photo .visual-kicker{font-size:13px}
+.lead-story .story.no-photo .visual-category{font-size:13px}
+.lead-story .story.no-photo .visual-caption{font-size:12px}
+.side-stories .story.no-photo .story-visual-placeholder{height:100%;min-height:92px;padding:8px;gap:7px}
+.side-stories .story.no-photo .visual-kicker{font-size:7px;letter-spacing:.5px}
+.side-stories .story.no-photo .visual-orb{width:65px;height:65px;right:7px;top:8px}
+.side-stories .story.no-photo .visual-category{font-size:8px;padding:3px 6px}
+.side-stories .story.no-photo .visual-caption{font-size:7px}
+@media(max-width:760px){.lead-story .story.no-photo .story-visual-placeholder{height:310px;min-height:310px}}
+@media(max-width:520px){.lead-story .story.no-photo .story-visual-placeholder{height:255px;min-height:255px;padding:16px}.lead-story .story.no-photo .visual-orb{width:145px;height:145px;right:20px;top:24px}}
+/* Keep the real brand mark static and prominent in the masthead */
+.brand img{animation:none!important;filter:drop-shadow(0 3px 5px #0002);border-radius:0!important}
