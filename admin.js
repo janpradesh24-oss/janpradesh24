@@ -3,8 +3,8 @@
 const $=id=>document.getElementById(id), cfg=JP_CONFIG;
 const client=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
 const DRAFT_KEY="jp24_admin_unsaved_draft_v1";
-const PREVIEW_ENDPOINT=cfg.SUPABASE_URL.replace(/\/$/,"")+"/functions/v1/news-preview";
-const previewLink=id=>PREVIEW_ENDPOINT+"?id="+encodeURIComponent(id);
+const SITE_BASE="https://janpradesh24-oss.github.io/janpradesh24";
+const previewLink=id=>SITE_BASE+"/news/"+encodeURIComponent(id)+"/";
 async function copyText(value){if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);return true;}const box=document.createElement("textarea");box.value=value;box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();const ok=document.execCommand("copy");box.remove();if(!ok)throw Error("कॉपी उपलब्ध नहीं");}
 let quill, categoryRows=[], allPosts=[], currentGalleryImages=[];
 const status=s=>$("status").textContent=s;
