@@ -81,6 +81,6 @@ async function main() {
       '<changefreq>' + freq + '</changefreq><priority>' + priority + '</priority></url>').join("\n") +
     '\n</urlset>\n';
   fs.writeFileSync("sitemap.xml", xml);
-  console.log("Generated " + posts.length + " published-news preview pages and sitemap entries.");
+  console.log("Generated " + posts.length + " published-news preview pages and sitemap entries. SEO pages contain crawlable article text and no timed redirect.");
 }
 main().catch(error => { console.error(error); process.exit(1); });
