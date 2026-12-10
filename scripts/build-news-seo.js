@@ -62,9 +62,10 @@ async function main() {
 <meta property="og:url" content="${esc(pageUrl)}"><meta property="article:published_time" content="${esc(date)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
-<meta http-equiv="refresh" content="0;url=${esc(redirectUrl)}">
-<script>location.replace(${JSON.stringify(redirectUrl)});</script>
-</head><body><h1>${esc(post.title)}</h1><p>${esc(description)}</p><p><a href="${esc(redirectUrl)}">पूरी खबर पढ़ें — जनप्रदेश 24 NEWS</a></p></body></html>`;
+</head><body style="font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:16px;line-height:1.7">
+<main><img src="${esc(image)}" alt="${esc(post.title)}" style="width:100%;height:auto;max-height:420px;object-fit:cover">
+<h1>${esc(post.title)}</h1><p>${esc(description)}</p>
+<p><a href="${esc(redirectUrl)}">पूरी खबर पढ़ें — जनप्रदेश 24</a></p></main></body></html>`;
     fs.writeFileSync(path.join(dir, "index.html"), html);
     urls.push(["/news/" + encodeURIComponent(post.id) + "/", "weekly", "0.8", post.updated_at || post.created_at]);
   }
