@@ -64,7 +64,7 @@ async function main() {
 </head><body style="font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:16px;line-height:1.7">
 <main><img src="${esc(image)}" alt="${esc(post.title)}" style="width:100%;height:auto;max-height:420px;object-fit:cover">
 <h1>${esc(post.title)}</h1><p>${esc(description)}</p>
-<p><a href="${esc(redirectUrl)}">पूरी खबर पढ़ें — जनप्रदेश 24</a></p></main><script>setTimeout(function(){window.location.replace(${JSON.stringify(redirectUrl)});},900);</script></body></html>`;
+<p><a href="${esc(BASE + "/article.html?id=" + encodeURIComponent(post.id))}">पूरी खबर पढ़ें — जनप्रदेश 24</a></p></article></main></body></html>`;
     fs.writeFileSync(path.join(dir, "index.html"), html);
     urls.push(["/news/" + encodeURIComponent(post.id) + "/", "weekly", "0.8", post.updated_at || post.created_at]);
   }
