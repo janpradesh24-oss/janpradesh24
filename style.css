@@ -142,3 +142,15 @@ footer{margin-top:42px}.footer-contact{font-size:12px;color:#bbb;margin-top:15px
 @media(max-width:520px){.lead-story .story.no-photo .story-visual-placeholder{height:255px;min-height:255px;padding:16px}.lead-story .story.no-photo .visual-orb{width:145px;height:145px;right:20px;top:24px}}
 /* Keep the real brand mark static and prominent in the masthead */
 .brand img{animation:none!important;filter:drop-shadow(0 3px 5px #0002);border-radius:0!important}
+
+/* Subtle premium motion for the official masthead logo */
+.mast .brand{position:relative;isolation:isolate}
+.mast .brand img{transform-origin:50% 55%;animation:jpMastheadFloat 5.5s ease-in-out infinite!important;transition:filter .35s ease,transform .35s ease;filter:drop-shadow(0 5px 5px #1113) drop-shadow(0 0 7px #c9001818)!important}
+.mast .brand:after{content:"";position:absolute;left:2px;top:4px;width:68px;height:68px;border-radius:50%;border:1px solid #c9001822;pointer-events:none;opacity:.55;animation:jpMastheadHalo 7s linear infinite}
+.mast .brand:hover img{animation-play-state:paused!important;transform:translateY(-3px) scale(1.045);filter:drop-shadow(0 7px 8px #1114) drop-shadow(0 0 10px #c9001833)!important}
+.mast .brand:hover:after{opacity:.9}
+@keyframes jpMastheadFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes jpMastheadHalo{to{transform:rotate(360deg)}}
+@media(max-width:760px){.mast .brand:after{width:58px;height:58px;left:0;top:3px}}
+@media(max-width:520px){.mast .brand:after{width:48px;height:48px;left:0;top:2px}}
+@media(prefers-reduced-motion:reduce){.mast .brand img,.mast .brand:after{animation:none!important}}
