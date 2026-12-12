@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset=".58" stop-color="#262b35"/><stop offset="1" stop-color="#6f1017"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fa343c"/><stop offset="1" stop-color="#a50917"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#d7a23a"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="970" cy="300" r="260" fill="#fff" opacity=".035"/>
+  <path d="M0 520 Q300 420 570 530 T1200 500 V675 H0Z" fill="#080b11" opacity=".48"/>
+  <path d="M0 0H1200V16H0Z" fill="url(#red)"/>
+  <rect x="54" y="42" width="260" height="100" rx="14" fill="#fff" opacity=".96" filter="url(#shadow)"/>
+  <image href="https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png" x="66" y="48" width="236" height="88" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="54" y="570" width="1092" height="2" fill="#ffffff" opacity=".25"/>
+  <text x="58" y="612" fill="#fff" font-size="25" font-weight="700">सच की आवाज़... जनता के साथ</text>
+  <text x="1140" y="612" text-anchor="end" fill="#ffdb70" font-size="20" font-weight="700">प्रतीकात्मक चित्र</text>
+  <rect x="54" y="166" width="190" height="42" rx="21" fill="url(#red)"/>
+  <text x="149" y="194" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">ताज़ा खबर</text><g filter="url(#shadow)"><path d="M620 320h480v180H620Z" fill="#d9e0e8"/><path d="M600 320l40-90h440l40 90Z" fill="#d63b40"/><path d="M650 320v-60h110v60m30 0v-60h110v60m30 0v-60h110v60" fill="#fff" opacity=".9"/><rect x="675" y="370" width="140" height="130" fill="#34465b"/><rect x="850" y="370" width="210" height="130" fill="#9bc4d5"/><path d="M600 520h540" stroke="#f2bd56" stroke-width="12"/><path d="M700 540l35-55 35 55m-70 0h70" stroke="#ffdb70" stroke-width="10" fill="none"/></g><text x="860" y="555" text-anchor="middle" fill="#fff" font-size="27" font-weight="700">नगर निगम की अतिक्रमण मुहिम</text><text x="58" y="275" fill="#fff" font-size="44" font-weight="800">जहांगीराबाद में अतिक्रमण हटाने की कार्रवाई</text><text x="58" y="330" fill="#ffda7a" font-size="25" font-weight="700">भोपाल | जनप्रदेश 24</text></svg>
