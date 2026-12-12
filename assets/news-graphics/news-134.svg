@@ -1,17 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675"><defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset=".58" stop-color="#262b35"/><stop offset="1" stop-color="#6f1017"/></linearGradient>
-  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fa343c"/><stop offset="1" stop-color="#a50917"/></linearGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#d7a23a"/></linearGradient>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <circle cx="970" cy="300" r="260" fill="#fff" opacity=".035"/>
-  <path d="M0 520 Q300 420 570 530 T1200 500 V675 H0Z" fill="#080b11" opacity=".48"/>
-  <path d="M0 0H1200V16H0Z" fill="url(#red)"/>
-  <rect x="54" y="42" width="260" height="100" rx="14" fill="#fff" opacity=".96" filter="url(#shadow)"/>
-  <image href="https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png" x="66" y="48" width="236" height="88" preserveAspectRatio="xMidYMid meet"/>
-  <rect x="54" y="570" width="1092" height="2" fill="#ffffff" opacity=".25"/>
-  <text x="58" y="612" fill="#fff" font-size="25" font-weight="700">सच की आवाज़... जनता के साथ</text>
-  <text x="1140" y="612" text-anchor="end" fill="#ffdb70" font-size="20" font-weight="700">प्रतीकात्मक चित्र</text>
-  <rect x="54" y="166" width="190" height="42" rx="21" fill="url(#red)"/>
-  <text x="149" y="194" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">ताज़ा खबर</text><g filter="url(#shadow)"><circle cx="850" cy="325" r="160" fill="#fff" opacity=".08"/><circle cx="850" cy="300" r="118" fill="url(#gold)"/><text x="850" y="330" text-anchor="middle" font-size="100" font-weight="800" fill="#72210f">₹</text><path d="M650 470 Q680 390 750 405 L810 470Z" fill="#d7a23a"/><path d="M920 460 Q960 390 1040 420 L1100 480Z" fill="#f0c56b"/><rect x="725" y="435" width="260" height="18" rx="9" fill="#fff" opacity=".75"/></g><text x="850" y="520" text-anchor="middle" fill="#fff" font-size="27" font-weight="700">सीधे खाते में सहायता राशि</text><text x="58" y="275" fill="#fff" font-size="44" font-weight="800">लाड़ली बहनों को 43वीं किस्त</text><text x="58" y="330" fill="#ffda7a" font-size="25" font-weight="700">मध्यप्रदेश | जनप्रदेश 24</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#141820"/><stop offset=".55" stop-color="#7b1018"/><stop offset="1" stop-color="#180d13"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff343b"/><stop offset="1" stop-color="#a90016"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff36a"/><stop offset="1" stop-color="#ffbd00"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<path d="M0 0H1200V675H0Z" fill="#080b11" opacity=".18"/>
+<circle cx="240" cy="310" r="260" fill="#fff" opacity=".06"/>
+<path d="M0 515Q230 430 450 530T900 510T1200 500V675H0Z" fill="#080b10" opacity=".5"/>
+<!-- illustrative women -->
+<g opacity=".98">
+ <circle cx="160" cy="315" r="91" fill="#f6c49d"/><path d="M75 310Q70 195 165 195Q265 200 250 335Q225 275 190 263Q142 300 75 310Z" fill="#3a101c"/><path d="M62 395Q78 335 158 335Q245 335 275 430V545H20V440Q35 410 62 395Z" fill="#ed3d78"/>
+ <circle cx="335" cy="355" r="67" fill="#d99b73"/><path d="M270 350Q268 265 343 267Q414 273 407 365Q375 325 330 322Q302 348 270 350Z" fill="#28141b"/><path d="M250 430Q270 395 340 395Q410 395 438 470V550H225Z" fill="#f4a22b"/>
+ <circle cx="465" cy="375" r="55" fill="#e9b58f"/><path d="M408 368Q405 290 468 293Q525 296 522 370Q492 339 461 339Q438 360 408 368Z" fill="#23121a"/><path d="M390 440Q410 410 466 410Q520 410 542 470V550H375Z" fill="#e2b33a"/>
+</g>
+<!-- smartphone and rupee notification -->
+<g transform="translate(150 405) rotate(-9)" filter="url(#shadow)"><rect width="90" height="145" rx="15" fill="#111827" stroke="#e5e7eb" stroke-width="4"/><rect x="9" y="14" width="72" height="112" rx="7" fill="#f8fafc"/><circle cx="45" cy="134" r="4" fill="#cbd5e1"/><text x="45" y="57" font-size="23" text-anchor="middle" fill="#178044" font-weight="bold">₹</text><text x="45" y="83" font-size="12" text-anchor="middle" fill="#111827">किस्त अपडेट</text><path d="M20 97H70" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></g>
+<!-- MP map icon -->
+<path d="M560 75l40-25 45 12 27-18 35 26 45 3 16 34-24 29 12 34-27 24-12 47-40 10-25-23-37 12-29-31-41 5-21-34 19-31-14-37z" fill="#ffe28a" stroke="#fff" stroke-width="5"/>
+<text x="655" y="163" font-size="27" font-weight="900" text-anchor="middle" fill="#5a1717">मध्यप्रदेश</text>
+<!-- original channel logo -->
+<rect x="820" y="24" width="350" height="155" rx="16" fill="#fff" stroke="#ffcf42" stroke-width="5" filter="url(#shadow)"/>
+<image href="../janpradesh24-logo.png" x="827" y="31" width="336" height="141" preserveAspectRatio="xMidYMid meet"/>
+<!-- headline -->
+<path d="M495 230Q800 200 1180 230L1162 370Q820 390 475 370Z" fill="url(#red)" stroke="#fff" stroke-width="3" filter="url(#shadow)"/>
+<text x="830" y="295" font-size="54" font-weight="900" fill="#fff" text-anchor="middle" stroke="#2b070b" stroke-width="2" paint-order="stroke">लाड़ली बहना योजना की</text>
+<text x="830" y="360" font-size="73" font-weight="900" fill="#ffe600" text-anchor="middle" stroke="#2b070b" stroke-width="3" paint-order="stroke">43वीं किस्त</text>
+<path d="M480 400Q820 385 1180 405L1165 530Q810 545 470 530Z" fill="url(#gold)" stroke="#fff" stroke-width="3"/>
+<text x="830" y="455" font-size="38" font-weight="900" fill="#171717" text-anchor="middle">मध्यप्रदेश की लाभार्थी महिलाओं</text>
+<text x="830" y="505" font-size="39" font-weight="900" fill="#a80019" text-anchor="middle">के लिए अहम अपडेट</text>
+<rect y="574" width="1200" height="101" fill="url(#red)"/>
+<path d="M0 574H1200" stroke="#ffe34d" stroke-width="7"/>
+<text x="600" y="642" text-anchor="middle" font-size="39" font-weight="900" fill="#fff">सच की आवाज़... जनता के साथ</text>
+<text x="45" y="62" font-size="24" font-weight="bold" fill="#fff">मध्यप्रदेश</text>
+</svg>
