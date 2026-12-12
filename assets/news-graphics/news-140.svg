@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset=".58" stop-color="#262b35"/><stop offset="1" stop-color="#6f1017"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fa343c"/><stop offset="1" stop-color="#a50917"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#d7a23a"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="970" cy="300" r="260" fill="#fff" opacity=".035"/>
+  <path d="M0 520 Q300 420 570 530 T1200 500 V675 H0Z" fill="#080b11" opacity=".48"/>
+  <path d="M0 0H1200V16H0Z" fill="url(#red)"/>
+  <rect x="54" y="42" width="260" height="100" rx="14" fill="#fff" opacity=".96" filter="url(#shadow)"/>
+  <image href="https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png" x="66" y="48" width="236" height="88" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="54" y="570" width="1092" height="2" fill="#ffffff" opacity=".25"/>
+  <text x="58" y="612" fill="#fff" font-size="25" font-weight="700">सच की आवाज़... जनता के साथ</text>
+  <text x="1140" y="612" text-anchor="end" fill="#ffdb70" font-size="20" font-weight="700">प्रतीकात्मक चित्र</text>
+  <rect x="54" y="166" width="190" height="42" rx="21" fill="url(#red)"/>
+  <text x="149" y="194" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">ताज़ा खबर</text><g filter="url(#shadow)"><path d="M600 330l270-140 270 140Z" fill="#d9e1e9"/><rect x="635" y="330" width="470" height="180" fill="#c5d0da"/><path d="M690 350v150m90-150v150m90-150v150m90-150v150m90-150v150" stroke="#65788d" stroke-width="24"/><path d="M600 510h540" stroke="#fff" stroke-width="20"/><circle cx="870" cy="280" r="55" fill="url(#gold)"/><path d="M870 250v60m-30-30h60" stroke="#7a2515" stroke-width="12" stroke-linecap="round"/></g><text x="870" y="550" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">संसद से जुड़े नए कानून</text><text x="58" y="275" fill="#fff" font-size="44" font-weight="800">महिला आरक्षण और परिसीमन के कानून लागू</text><text x="58" y="330" fill="#ffda7a" font-size="25" font-weight="700">नई दिल्ली | जनप्रदेश 24</text></svg>
