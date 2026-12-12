@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset=".58" stop-color="#262b35"/><stop offset="1" stop-color="#6f1017"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fa343c"/><stop offset="1" stop-color="#a50917"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#d7a23a"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="970" cy="300" r="260" fill="#fff" opacity=".035"/>
+  <path d="M0 520 Q300 420 570 530 T1200 500 V675 H0Z" fill="#080b11" opacity=".48"/>
+  <path d="M0 0H1200V16H0Z" fill="url(#red)"/>
+  <rect x="54" y="42" width="260" height="100" rx="14" fill="#fff" opacity=".96" filter="url(#shadow)"/>
+  <image href="https://janpradesh24-oss.github.io/janpradesh24/assets/janpradesh24-logo.png" x="66" y="48" width="236" height="88" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="54" y="570" width="1092" height="2" fill="#ffffff" opacity=".25"/>
+  <text x="58" y="612" fill="#fff" font-size="25" font-weight="700">सच की आवाज़... जनता के साथ</text>
+  <text x="1140" y="612" text-anchor="end" fill="#ffdb70" font-size="20" font-weight="700">प्रतीकात्मक चित्र</text>
+  <rect x="54" y="166" width="190" height="42" rx="21" fill="url(#red)"/>
+  <text x="149" y="194" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">ताज़ा खबर</text><g filter="url(#shadow)"><path d="M560 470L1120 270" stroke="#cdd5df" stroke-width="110" opacity=".18"/><path d="M580 470L1110 280" stroke="#e9eef3" stroke-width="3" stroke-dasharray="30 24"/><path d="M740 420l150-72 35 10-92 82-12 68-22 8-9-58-70 26-24-10 56-44-45 5-20-15Z" fill="#d9e4ed"/><rect x="1000" y="200" width="110" height="16" rx="8" fill="#fff" opacity=".55"/><path d="M650 505h430" stroke="#ffce64" stroke-width="7" stroke-dasharray="20 14"/></g><text x="850" y="535" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">एयरपोर्ट सुरक्षा और जांच</text><text x="58" y="275" fill="#fff" font-size="44" font-weight="800">इंदौर एयरपोर्ट पर रनवे हादसा</text><text x="58" y="330" fill="#ffda7a" font-size="25" font-weight="700">इंदौर | जनप्रदेश 24</text></svg>
