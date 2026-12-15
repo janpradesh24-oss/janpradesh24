@@ -30,7 +30,7 @@ const publicImage = (post) => {
 
 async function main() {
   const endpoint = url.replace(/\/$/, "") +
-    "/rest/v1/news_posts?select=id,title,subtitle,content,image_url,gallery_images,created_at,updated_at,location,reporter,is_published,deleted_at&is_published=eq.true&deleted_at=is.null&order=created_at.desc&limit=2000";
+    "/rest/v1/news_posts?select=id,title,subtitle,seo_title,seo_description,content,image_url,gallery_images,created_at,updated_at,location,reporter,is_published,deleted_at&is_published=eq.true&deleted_at=is.null&order=created_at.desc&limit=2000";
   const response = await fetch(endpoint, { headers: { apikey: key, Authorization: "Bearer " + key } });
   if (!response.ok) throw new Error("Supabase fetch failed: " + response.status + " " + await response.text());
   const posts = await response.json();
@@ -47,8 +47,8 @@ async function main() {
     const dir = path.join("news", String(post.id));
     fs.mkdirSync(dir, { recursive: true });
     const pageUrl = BASE + "/news/" + encodeURIComponent(post.id) + "/";
-    const title = plain(post.title) + " | जनप्रदेश 24 NEWS";
-    const description = plain(post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
+    const title = plain(post.seo_title || post.title) + " | जनप्रदेश 24 NEWS";
+    const description = plain(post.seo_description || post.subtitle || post.content).slice(0, 220) || "जनप्रदेश 24 NEWS की ताज़ा खबर";
     const articleText = plain(post.content);
     const subtitle = plain(post.subtitle);
     const image = publicImage(post);
@@ -70,7 +70,7 @@ async function main() {
 <p><small>प्रकाशित: ${esc(new Date(date).toLocaleDateString("hi-IN", { timeZone: "Asia/Kolkata" }))} · ${esc(post.location || "मध्यप्रदेश")} · जनप्रदेश 24</small></p>
 <img src="${esc(image)}" alt="${esc(post.title)}" style="display:block;width:100%;height:auto;max-height:480px;object-fit:contain">
 <p>${esc(articleText || description)}</p>
-<p><a href="${esc(BASE + "/article.html?id=" + encodeURIComponent(post.id))}">पूरी खबर पढ़ें — जनप्रदेश 24</a></p></article></main></body></html>`;
+<p><a href="${esc(pageUrl)}">जनप्रदेश 24 पर इस खबर का स्थायी लिंक</a></p></article></main></body></html>`;
     fs.writeFileSync(path.join(dir, "index.html"), html);
     urls.push(["/news/" + encodeURIComponent(post.id) + "/", "weekly", "0.8", post.updated_at || post.created_at]);
   }
