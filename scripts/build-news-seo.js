@@ -64,6 +64,7 @@ async function main() {
 <meta property="og:url" content="${esc(pageUrl)}"><meta property="article:published_time" content="${esc(date)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
+<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle","headline":post.title,"description":description,"image":[image],"datePublished":date,"dateModified":post.updated_at || date,"author":{"@type":"Organization","name":post.reporter || "जनप्रदेश 24 NEWS"},"publisher":{"@type":"Organization","name":"जनप्रदेश 24 NEWS","logo":{"@type":"ImageObject","url":LOGO}},"mainEntityOfPage":{"@type":"WebPage","@id":pageUrl}}).replace(/</g,"\\u003c")}</script>
 </head><body style="font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:16px;line-height:1.7">
 <header><a href="${esc(BASE + "/")}" style="color:#b5121b;font-weight:bold;text-decoration:none">जनप्रदेश 24 — सच की आवाज़... जनता के साथ</a></header>
 <main><article><h1>${esc(post.title)}</h1>${subtitle ? `<h2>${esc(subtitle)}</h2>` : ""}
