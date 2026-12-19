@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#343434"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b90016"/><stop offset="1" stop-color="#f21d2f"/></linearGradient></defs>
+ <rect width="1200" height="630" fill="url(#bg)"/><path d="M0 0H1200V22H0Z" fill="url(#red)"/><path d="M0 570H1200V630H0Z" fill="url(#red)"/>
+ <circle cx="1060" cy="150" r="190" fill="#fff" opacity=".035"/><circle cx="1060" cy="150" r="130" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>
+ <rect x="58" y="52" width="510" height="76" rx="12" fill="#fff"/><text x="82" y="103" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="46" font-weight="900" fill="#c40019">जनप्रदेश 24</text>
+ <text x="590" y="101" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="25" fill="#fff">सच की आवाज़... जनता के साथ</text>
+ <rect x="58" y="184" width="12" height="285" rx="6" fill="#ed1c2e"/>
+ <text x="100" y="250" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="46" font-weight="700" fill="#fff">PNB घोटाला</text>
+ <text x="100" y="330" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="54" font-weight="900" fill="#fff">मेहुल चोकसी भगोड़ा आर्थिक अपराधी</text>
+ <text x="100" y="405" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="34" font-weight="600" fill="#ffcf42">मुंबई की विशेष अदालत का आदेश</text>
+ <text x="100" y="526" font-family="Arial,sans-serif" font-size="24" fill="#ddd">19 DECEMBER 2026  |  जनप्रदेश 24</text>
+ <text x="60" y="611" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">मध्यप्रदेश • देश-दुनिया</text>
+ </svg>
