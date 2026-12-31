@@ -154,3 +154,15 @@ footer{margin-top:42px}.footer-contact{font-size:12px;color:#bbb;margin-top:15px
 @media(max-width:760px){.mast .brand:after{width:58px;height:58px;left:0;top:3px}}
 @media(max-width:520px){.mast .brand:after{width:48px;height:48px;left:0;top:2px}}
 @media(prefers-reduced-motion:reduce){.mast .brand img,.mast .brand:after{animation:none!important}}
+
+/* Visible text for official New Year greeting advertisements */
+.ad-card{display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;border:1px solid #e1e1e1;border-left:5px solid #c62828;border-radius:10px;background:linear-gradient(135deg,#fff 0%,#fff8f2 100%);box-shadow:0 3px 12px rgba(0,0,0,.07);text-align:left}
+.ad-card>img,.ad-card .ad-image-link img{width:100%;max-height:230px;object-fit:contain;border-radius:7px;background:#f5f5f5}
+.ad-card .ad-label{grid-column:1/-1;color:#a11d1d;font-size:11px;font-weight:800;letter-spacing:.4px;margin:0}
+.ad-copy{min-width:0;padding:4px 2px}
+.ad-greeting{display:inline-block;color:#9b1c1c;font-size:clamp(17px,2.5vw,23px);font-weight:900;line-height:1.35;margin-bottom:7px}
+.ad-copy h2{font-size:clamp(16px,2vw,21px);line-height:1.4;color:#171717;margin:0 0 8px}
+.ad-copy p{font-size:clamp(13px,1.5vw,16px);line-height:1.75;color:#333;margin:0 0 10px}
+.ad-brand{display:block;border-top:1px solid #ead5d5;padding-top:7px;color:#a11d1d;font-size:11px;font-weight:800}
+.ad-card .ad-image-link{display:block}
+@media(max-width:520px){.ad-card{grid-template-columns:1fr;gap:10px;padding:10px}.ad-card>img,.ad-card .ad-image-link img{max-height:210px}.ad-copy{padding:0 2px}.ad-copy p{font-size:14px}}
